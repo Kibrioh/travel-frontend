@@ -1,16 +1,9 @@
-# React + Vite
+# Infinity Tours frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The frontend is a React and Vite app deployed as a Render static site. Its root `render.yaml` configures the build, `dist` publish directory, React route rewrite, and public social links. Create a Blueprint from the frontend repository to deploy it.
 
-Currently, two official plugins are available:
+The Blueprint sets `VITE_SITE_URL` from Render. After the backend is deployed, set `VITE_API_BASE_URL` to its public HTTPS origin and rebuild. Both values are compiled into the public bundle. Add verified business contact details as `VITE_` variables; never put secrets there.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+For local development, install dependencies with `npm ci` and run `npm run dev`. When `VITE_API_BASE_URL` is unset, Vite proxies `/api` requests to the Flask backend at `http://127.0.0.1:5000`.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The backend must allow the frontend’s exact HTTPS origin in its `FRONTEND_ORIGIN` setting. Deploy the frontend first, then enter its Render URL in the backend service.

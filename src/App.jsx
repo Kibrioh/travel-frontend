@@ -1,5 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import './App.css'
+import { siteUrl, socialProfiles, SocialLinks, whatsappNumber } from './siteConfig.jsx'
+import { apiFetch } from './api.js'
 
 const destinations = [
   { name: 'Maasai Mara', country: 'KENYA · WILDLIFE', text: 'Golden grasslands, big skies and unforgettable game drives.', image: 'photo-1516026672322-bc52d61a55d5', position: 'center' },
@@ -26,7 +28,6 @@ const styles = [
   ['Luxury travel', 'Personalized arrangements and stays selected to suit your trip.', 'photo-1470770841072-f978cf4d019e'],
 ]
 
-const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER?.replace(/\D/g, '')
 const waMessage = (destination = 'Kenya') => `Hello Infinity Tours and Travel Agency. I would like to enquire about a trip to ${destination} for travellers around a date.`
 const waLink = (destination) => whatsappNumber ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waMessage(destination))}` : '#plan'
 const photoUrl = (id, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`
@@ -55,8 +56,24 @@ function App() {
   const [tripDefaults, setTripDefaults] = useState({ destination: '', travel_date: '', travellers: '2 travellers' })
   const [formStatus, setFormStatus] = useState('')
   const [formBusy, setFormBusy] = useState(false)
-  const [newsletterStatus, setNewsletterStatus] = useState('')
   const visibleTrips = useMemo(() => tripType === 'Any experience' ? trips : trips.filter((trip) => trip.type === tripType), [tripType])
+
+  useEffect(() => {
+    if (!siteUrl) return
+    const canonical = document.querySelector('link[rel="canonical"]') || document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'canonical' }))
+    canonical.href = `${siteUrl}/`
+    const socialUrl = document.querySelector('meta[property="og:url"]') || document.head.appendChild(Object.assign(document.createElement('meta'), { property: 'og:url' }))
+    socialUrl.content = canonical.href
+    const schema = document.querySelector('script[type="application/ld+json"]')
+    if (schema) {
+      try {
+        const agency = JSON.parse(schema.textContent)
+        agency.url = siteUrl
+        if (socialProfiles.length) agency.sameAs = socialProfiles.map(({ href }) => href)
+        schema.textContent = JSON.stringify(agency)
+      } catch { /* Keep the static schema if it cannot be parsed. */ }
+    }
+  }, [])
 
   const handleTripSearch = (event) => {
     event.preventDefault()
@@ -82,7 +99,7 @@ function App() {
     payload.phone = `${payload.country_code || ''} ${payload.phone || ''}`.trim()
     delete payload.country_code
     try {
-      const response = await fetch('/api/inquiries', {
+      const response = await apiFetch('/api/inquiries', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
       })
       const result = await response.json()
@@ -96,12 +113,6 @@ function App() {
       if (fallback && whatsappNumber) fallback.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`${waMessage(payload.destination || 'Kenya')} My travel date is ${payload.travel_date || 'flexible'}. My phone is ${payload.phone}.` )}`
       console.error(error)
     } finally { setFormBusy(false) }
-  }
-
-  function handleNewsletter(event) {
-    event.preventDefault()
-    setNewsletterStatus('Thanks for your interest. Newsletter signup will be available soon.')
-    event.currentTarget.reset()
   }
 
   return <>
@@ -198,10 +209,8 @@ function App() {
       <section className="closing-cta"><img src={photoUrl('photo-1470770841072-f978cf4d019e', 2000)} alt="Wide landscape at the end of the day" loading="lazy"/><div className="closing-overlay"/><div className="closing-content"><span className="eyebrow">THE WORLD IS OPEN</span><h2>Your next adventure<br /><em>starts here.</em></h2><p>Wherever you want to go, let’s make the journey unforgettable.</p><div><a className="button button-sand" href="#plan">Plan my trip <Arrow diagonal /></a><a className="button button-glass" href={waLink('Kenya')}>{whatsappNumber ? 'Chat on WhatsApp' : 'Send an enquiry'} <Arrow diagonal /></a></div></div></section>
     </main>
 
-    <footer className="site-footer" id="footer"><div className="footer-main page-width"><div className="footer-brand"><BrandMark/><p>Thoughtful travel planning, clear communication and memorable experiences across Kenya and East Africa.</p><a className="footer-mail" href="/contact">Enquire about a trip <Arrow diagonal /></a></div><div className="footer-column"><span>EXPLORE</span><a href="/destinations">Destinations</a><a href="/tours">Safaris &amp; Tours</a><a href="/travel-styles">Travel styles</a><a href="/travel-guide">Travel guide</a></div><div className="footer-column"><span>INFINITY</span><a href="/about">Our story</a><a href="/#plan">Plan a trip</a><a href="/contact">Contact</a><a href="/#privacy-summary">Privacy notice <small>Draft</small></a></div><div className="footer-news"><span>FIELD NOTES, OCCASIONALLY</span><p>Travel inspiration and practical ideas, sent with care.</p><form onSubmit={handleNewsletter}><label className="sr-only" htmlFor="newsletter-email">Email address</label><input id="newsletter-email" name="email" type="email" placeholder="Your email address" required/><button aria-label="Subscribe to newsletter"><Arrow /></button></form><small>Newsletter signup is not active yet.</small>{newsletterStatus && <span role="status">{newsletterStatus}</span>}</div></div>
-      <details className="privacy-draft page-width" id="privacy-summary"><summary>Read the suggested privacy summary</summary><p>Infinity Tours and Travel Agency uses the contact and trip-preference details submitted in the enquiry form to respond to your request and coordinate travel services you ask for. The form does not request payment card details.</p><p>This summary is draft content. Before launch, the agency must confirm retention periods, service providers, data-subject request channels, and publish its full privacy policy.</p></details>
-      <details className="privacy-draft page-width" id="terms-summary"><summary>Terms, cancellation and refund policy (draft)</summary><p>Trip availability, inclusions, exclusions, payment schedules and cancellation terms must be confirmed in the agency’s written quotation and booking terms before payment. A reviewed, complete terms and cancellation policy must be published before launch.</p></details>
-      <div className="footer-bottom page-width"><span>© {new Date().getFullYear()} Infinity Tours and Travel Agency</span><span>Explore beyond. Experience more.</span><div><a href="#privacy-summary">Privacy draft</a><a href="#terms-summary">Terms draft</a></div></div>
+    <footer className="site-footer" id="footer"><div className="footer-main page-width"><div className="footer-brand"><BrandMark/><p>Thoughtful travel planning, clear communication and memorable experiences across Kenya and East Africa.</p><a className="footer-mail" href="/contact">Enquire about a trip <Arrow diagonal /></a><SocialLinks /></div><div className="footer-column"><span>EXPLORE</span><a href="/destinations">Destinations</a><a href="/tours">Safaris &amp; Tours</a><a href="/travel-styles">Travel styles</a><a href="/travel-guide">Travel guide</a><a href="/faq">Frequently asked questions</a></div><div className="footer-column"><span>INFINITY</span><a href="/about">Our story</a><a href="/#plan">Plan a trip</a><a href="/contact">Contact</a><a href="/privacy">Privacy notice</a><a href="/booking-information">Booking information</a></div><div className="footer-news"><span>PLAN WITH CONFIDENCE</span><p>Tell us your dates and interests. We will help you explore the options.</p><a className="button button-sand" href="/contact">Talk to our team <Arrow diagonal /></a></div></div>
+      <div className="footer-bottom page-width"><span>© {new Date().getFullYear()} Infinity Tours and Travel Agency</span><span>Explore beyond. Experience more.</span><div><a href="/privacy">Privacy</a><a href="/booking-information">Booking information</a></div></div>
     </footer>
     <a className="floating-whatsapp" href={waLink('Kenya')} aria-label={whatsappNumber ? 'Chat with Infinity Tours and Travel on WhatsApp' : 'Start a trip enquiry'}><span>◉</span><b>{whatsappNumber ? 'Let’s talk' : 'Plan a trip'}</b></a>
   </>
