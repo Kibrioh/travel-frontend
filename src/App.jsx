@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 import { siteUrl, socialProfiles, SocialLinks, whatsappNumber } from './siteConfig.jsx'
+import { apiFetch } from './api.js'
 
 const destinations = [
   { name: 'Maasai Mara', country: 'KENYA · WILDLIFE', text: 'Golden grasslands, big skies and unforgettable game drives.', image: 'photo-1516026672322-bc52d61a55d5', position: 'center' },
@@ -98,7 +99,7 @@ function App() {
     payload.phone = `${payload.country_code || ''} ${payload.phone || ''}`.trim()
     delete payload.country_code
     try {
-      const response = await fetch('/api/inquiries', {
+      const response = await apiFetch('/api/inquiries', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
       })
       const result = await response.json()

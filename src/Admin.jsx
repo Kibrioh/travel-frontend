@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import './Admin.css'
+import { apiFetch } from './api.js'
 
 const statusList = ['New', 'Contacted', 'Quotation Sent', 'Confirmed', 'Completed', 'Closed']
 
@@ -31,7 +32,7 @@ export default function Admin() {
     try {
       const params = new URLSearchParams({ page: String(nextPage) })
       if (selectedFilter !== 'All enquiries') params.set('status', selectedFilter)
-      const response = await fetch(`/api/admin/inquiries?${params}`, { credentials: 'same-origin' })
+      const response = await apiFetch(`/api/admin/inquiries?${params}`)
       const result = await readJson(response)
       setLeads((current) => append ? [...current, ...result.inquiries] : result.inquiries)
       setTotal(result.total)
@@ -49,7 +50,7 @@ export default function Admin() {
 
   useEffect(() => {
     let mounted = true
-    fetch('/api/admin/session', { credentials: 'same-origin' })
+    apiFetch('/api/admin/session')
       .then(readJson)
       .then((result) => {
         if (!mounted) return
@@ -70,8 +71,8 @@ export default function Admin() {
     setBusy(true)
     setError('')
     try {
-      const response = await fetch('/api/admin/login', {
-        method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+      const response = await apiFetch('/api/admin/login', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password, otp }),
       })
       const result = await readJson(response)
@@ -87,7 +88,7 @@ export default function Admin() {
   async function signOut() {
     setBusy(true)
     try {
-      await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRF-Token': csrf } })
+      await apiFetch('/api/admin/logout', { method: 'POST', headers: { 'X-CSRF-Token': csrf } })
       setAuthenticated(false)
       setCsrf('')
       setLeads([])
@@ -99,8 +100,8 @@ export default function Admin() {
     setSaving(lead.id)
     setError('')
     try {
-      const response = await fetch(`/api/admin/inquiries/${lead.id}`, {
-        method: 'PATCH', credentials: 'same-origin',
+      const response = await apiFetch(`/api/admin/inquiries/${lead.id}`, {
+        method: 'PATCH',
         headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
         body: JSON.stringify(drafts[lead.id] || { status: lead.status, assigned_to: lead.assigned_to || '' }),
       })
@@ -113,7 +114,7 @@ export default function Admin() {
   async function downloadCsv() {
     setError('')
     try {
-      const response = await fetch('/api/admin/inquiries.csv', { credentials: 'same-origin' })
+      const response = await apiFetch('/api/admin/inquiries.csv')
       if (!response.ok) throw new Error('CSV export could not be downloaded.')
       const url = URL.createObjectURL(await response.blob())
       const anchor = document.createElement('a')
