@@ -19,7 +19,7 @@ const trips = [
   { slug: 'kenya-safari-adventure', name: '7 Days Kenya Safari Adventure', type: 'Safari', days: '7 days · 6 nights', place: 'Kenya', image: 'photo-1511497584788-876760111969', text: 'A multi-stop journey through some of Kenya’s best-loved landscapes.' },
 ]
 
-const waMessage = (destination = 'Kenya') => `Hello Infinity Tours and Travel Agency. I would like to enquire about a trip to ${destination} for travellers around a date.`
+const waMessage = (destination = 'Kenya') => `Hello Infinity Tours and Travel Agency. I would like to enquire about a trip to ${destination}.`
 const waLink = (destination) => whatsappNumber ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waMessage(destination))}` : '/enquire'
 const photoUrl = (id, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`
 
@@ -104,7 +104,7 @@ function App() {
       </section>
 
       <section className="trip-finder page-width" aria-label="Quick trip planner">
-        <div className="finder-intro"><span className="finder-icon">✳</span><div><strong>Where will you go?</strong><span>Let’s find your kind of adventure.</span></div></div>
+        <div className="finder-intro"><span className="finder-icon">✳</span><div><strong>Where do you want to visit?</strong><span>Let’s find your kind of adventure.</span></div></div>
         <form className="finder-form" onSubmit={handleTripSearch}>
           <label><span>DESTINATION</span><select name="destination"><option>Any destination</option>{destinations.map((item) => <option key={item.name}>{item.name}</option>)}</select></label>
           <label><span>WHEN</span><input name="travel_date" aria-label="Preferred travel date" type="date" /></label>
