@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import { siteUrl, socialProfiles, SocialLinks, whatsappNumber } from './siteConfig.jsx'
+import { WhatsAppIcon } from './SocialIcons.jsx'
 
 const destinations = [
   { name: 'Maasai Mara', country: 'KENYA · WILDLIFE', text: 'Golden grasslands, big skies and unforgettable game drives.', image: 'photo-1516026672322-bc52d61a55d5', position: 'center' },
@@ -149,7 +150,7 @@ function App() {
     <footer className="site-footer" id="footer"><div className="footer-main page-width"><div className="footer-brand"><BrandMark/><p>Thoughtful travel planning, clear communication and memorable experiences across Kenya and East Africa.</p><a className="footer-mail" href="/enquire">Enquire about a trip <Arrow diagonal /></a><SocialLinks /></div><div className="footer-column"><span>EXPLORE</span><a href="/destinations">Destinations</a><a href="/tours">Safaris &amp; Tours</a><a href="/travel-styles">Travel styles</a><a href="/travel-guide">Travel guide</a><a href="/faq">Frequently asked questions</a></div><div className="footer-column"><span>INFINITY</span><a href="/about">Our story</a><a href="/enquire">Plan a trip</a><a href="/contact">Contact</a><a href="/privacy">Privacy notice</a><a href="/booking-information">Booking information</a></div><div className="footer-news"><span>PLAN WITH CONFIDENCE</span><p>Tell us your dates and interests. We will help you explore the options.</p><a className="button button-sand" href="/contact">Talk to our team <Arrow diagonal /></a></div></div>
       <div className="footer-bottom page-width"><span>© {new Date().getFullYear()} Infinity Tours and Travel Agency</span><span>Explore beyond. Experience more.</span><div><a href="/privacy">Privacy</a><a href="/booking-information">Booking information</a></div></div>
     </footer>
-    <a className="floating-whatsapp" href={waLink('Kenya')} aria-label={whatsappNumber ? 'Chat with Infinity Tours and Travel on WhatsApp' : 'Start a trip enquiry'}><span>◉</span><b>{whatsappNumber ? 'Let’s talk' : 'Plan a trip'}</b></a>
+    <a className={whatsappNumber ? 'floating-whatsapp floating-whatsapp-icon' : 'floating-whatsapp'} href={waLink('Kenya')} aria-label={whatsappNumber ? 'Chat with Infinity Tours and Travel on WhatsApp' : 'Start a trip enquiry'} title={whatsappNumber ? 'Chat on WhatsApp' : 'Plan a trip'}>{whatsappNumber ? <WhatsAppIcon/> : <b>Plan a trip</b>}</a>
   </>
 }
 

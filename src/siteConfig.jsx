@@ -1,3 +1,5 @@
+import { SocialIcon } from './SocialIcons.jsx'
+
 const cleanHttpsUrl = (value) => {
   if (!value) return ''
   try {
@@ -14,13 +16,22 @@ export const businessPhone = (import.meta.env.VITE_BUSINESS_PHONE || '').trim()
 export const businessLocation = (import.meta.env.VITE_BUSINESS_LOCATION || '').trim()
 export const siteUrl = cleanHttpsUrl(import.meta.env.VITE_SITE_URL || (typeof window !== 'undefined' ? window.location.origin : ''))
 
-export const socialProfiles = [
-  ['Instagram', import.meta.env.VITE_SOCIAL_INSTAGRAM_URL],
-  ['Facebook', import.meta.env.VITE_SOCIAL_FACEBOOK_URL],
-  ['TikTok', import.meta.env.VITE_SOCIAL_TIKTOK_URL],
-  ['YouTube', import.meta.env.VITE_SOCIAL_YOUTUBE_URL],
-].flatMap(([name, value]) => {
+const cleanSocialUrl = (value, allowedHosts) => {
   const href = cleanHttpsUrl(value)
+  if (!href) return ''
+  const hostname = new URL(href).hostname.toLowerCase()
+  return allowedHosts.some((host) => hostname === host || hostname.endsWith(`.${host}`)) ? href : ''
+}
+
+export const socialProfiles = [
+  { name: 'Instagram', value: import.meta.env.VITE_SOCIAL_INSTAGRAM_URL, hosts: ['instagram.com'] },
+  { name: 'Facebook', value: import.meta.env.VITE_SOCIAL_FACEBOOK_URL, hosts: ['facebook.com', 'fb.me'] },
+  { name: 'TikTok', value: import.meta.env.VITE_SOCIAL_TIKTOK_URL, hosts: ['tiktok.com'] },
+  { name: 'YouTube', value: import.meta.env.VITE_SOCIAL_YOUTUBE_URL, hosts: ['youtube.com', 'youtu.be'] },
+  { name: 'LinkedIn', value: import.meta.env.VITE_SOCIAL_LINKEDIN_URL, hosts: ['linkedin.com'] },
+  { name: 'X', value: import.meta.env.VITE_SOCIAL_X_URL, hosts: ['x.com', 'twitter.com'] },
+].flatMap(({ name, value, hosts }) => {
+  const href = cleanSocialUrl(value, hosts)
   return href ? [{ name, href }] : []
 })
 
@@ -30,7 +41,7 @@ export function SocialLinks() {
   return <div className="footer-socials">
     <span>FOLLOW ALONG</span>
     <nav aria-label="Social media">
-      {socialProfiles.map(({ name, href }) => <a key={name} href={href} target="_blank" rel="noreferrer">{name}<span aria-hidden="true"> ↗</span></a>)}
+      {socialProfiles.map(({ name, href }) => <a className="social-icon-link" key={name} href={href} target="_blank" rel="noreferrer" aria-label={`Follow us on ${name}`} title={name}><SocialIcon name={name}/></a>)}
     </nav>
   </div>
 }
