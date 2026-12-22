@@ -202,7 +202,7 @@ export default function Admin() {
   }))
 
   return <main className="admin-shell">
-    <header className="admin-topbar"><a className="admin-brand" href="/"><img src="/infinity-logo.jpg" alt="Infinity Tours and Travel Agency"/><span>INFINITY <small>TRAVEL DESK</small></span></a>{isAuthenticated && <div className="admin-account-actions"><button className="admin-logout" onClick={() => { setPasswordPanelOpen((open) => !open); setPasswordCodeSent(false); setPasswordError(''); setPasswordMessage('') }} aria-expanded={passwordPanelOpen}>Change password</button><button className="admin-logout" onClick={signOut} disabled={busy}>Sign out</button></div>}</header>
+    <header className="admin-topbar"><a className="admin-brand" href="/"><img src="/infinity-logo.jpg" alt="Infinity Tours and Travel Agency"/></a>{isAuthenticated && <div className="admin-account-actions"><button className="admin-logout" onClick={() => { setPasswordPanelOpen((open) => !open); setPasswordCodeSent(false); setPasswordError(''); setPasswordMessage('') }} aria-expanded={passwordPanelOpen}>Change password</button><button className="admin-logout" onClick={signOut} disabled={busy}>Sign out</button></div>}</header>
     {!isAuthenticated ? <section className="admin-login">
       <span className="admin-eyebrow">STAFF ACCESS</span><h1>Lead dashboard</h1>
       {!configured ? <div className="admin-alert" role="alert">Staff access hasn’t been configured on the server. Set the admin email, initial password, and SMTP email settings in deployment settings.</div> : <>
