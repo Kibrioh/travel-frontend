@@ -6,8 +6,11 @@ import Logo from './Logo.jsx'
 const statusList = ['New', 'Contacted', 'Quotation Sent', 'Confirmed', 'Completed', 'Closed']
 
 async function readJson(response) {
-  const body = await response.json().catch(() => ({}))
+  const isJson = (response.headers.get('content-type') || '').includes('application/json')
+  const body = isJson ? await response.json().catch(() => ({})) : {}
   if (!response.ok) throw new Error(body.error || 'The request could not be completed.')
+  // A non-JSON success usually means the request hit the static site instead of the API.
+  if (!isJson) throw new Error('The admin service could not be reached. Check that VITE_API_BASE_URL points to the API and rebuild the site.')
   return body
 }
 
@@ -67,7 +70,7 @@ export default function Admin() {
       .then(readJson)
       .then((result) => {
         if (!mounted) return
-        setConfigured(result.configured)
+        setConfigured(result.configured !== false)
         setAuthenticated(result.authenticated)
         if (result.authenticated) {
           setCsrf(result.csrf_token || '')
@@ -206,7 +209,7 @@ export default function Admin() {
     <header className="admin-topbar"><a className="admin-brand" href="/" aria-label="Infinity Tours and Travel Agency home"><Logo tone="light" /></a>{isAuthenticated && <div className="admin-account-actions"><button className="admin-logout" onClick={() => { setPasswordPanelOpen((open) => !open); setPasswordCodeSent(false); setPasswordError(''); setPasswordMessage('') }} aria-expanded={passwordPanelOpen}>Change password</button><button className="admin-logout" onClick={signOut} disabled={busy}>Sign out</button></div>}</header>
     {!isAuthenticated ? <section className="admin-login">
       <span className="admin-eyebrow">STAFF ACCESS</span><h1>Lead dashboard</h1>
-      {!configured ? <div className="admin-alert" role="alert">Staff access hasn’t been configured on the server. Set the admin email, initial password, and SMTP email settings in deployment settings.</div> : <>
+      {!configured ? <div className="admin-alert" role="alert">Staff access hasn’t been configured on the server. Set INFINITY_ADMIN_USERNAME, INFINITY_ADMIN_EMAIL and INFINITY_ADMIN_INITIAL_PASSWORD in the API’s environment settings.</div> : <>
         <p>{loginCodeSent ? `Enter the six-digit code sent to ${loginEmail}.` : 'Enter your admin email and password. We’ll email you a one-time sign-in code.'}</p>
         <form onSubmit={signIn}>
           <label>Admin email<input name="username" type="email" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} required readOnly={loginCodeSent} /></label>
