@@ -29,8 +29,7 @@ function Arrow({ diagonal = false }) {
 
 function BrandMark() {
   return <a className="brand" href="/" aria-label="Infinity Tours and Travel Agency home">
-    <span className="brand-symbol" aria-hidden="true">∞</span>
-    <span className="brand-name">INFINITY <small>TOURS &amp; TRAVEL AGENCY</small></span>
+    <img className="brand-logo" src="/infinity-logo.jpg" alt="Infinity Tours and Travel Agency" />
   </a>
 }
 

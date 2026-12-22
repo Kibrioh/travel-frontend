@@ -11,9 +11,21 @@ async function readJson(response) {
 }
 
 export default function Admin() {
-  const [username, setUsername] = useState('')
+  const [username, setUsername] = useState('abellangat799@gmail.com')
   const [password, setPassword] = useState('')
   const [otp, setOtp] = useState('')
+  const [loginCodeSent, setLoginCodeSent] = useState(false)
+  const [loginEmail, setLoginEmail] = useState('')
+  const [loginMessage, setLoginMessage] = useState('')
+  const [currentPassword, setCurrentPassword] = useState('')
+  const [passwordCode, setPasswordCode] = useState('')
+  const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [passwordPanelOpen, setPasswordPanelOpen] = useState(false)
+  const [passwordCodeSent, setPasswordCodeSent] = useState(false)
+  const [passwordMessage, setPasswordMessage] = useState('')
+  const [passwordError, setPasswordError] = useState('')
+  const [passwordBusy, setPasswordBusy] = useState(false)
   const [csrf, setCsrf] = useState('')
   const [isAuthenticated, setAuthenticated] = useState(false)
   const [configured, setConfigured] = useState(true)
@@ -70,17 +82,31 @@ export default function Admin() {
     event.preventDefault()
     setBusy(true)
     setError('')
+    setLoginMessage('')
     try {
-      const response = await apiFetch('/api/admin/login', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password, otp }),
-      })
-      const result = await readJson(response)
-      setCsrf(result.csrf_token)
-      setAuthenticated(true)
-      setPassword('')
-      setOtp('')
-      await fetchLeads(1, 'All enquiries')
+      if (!loginCodeSent) {
+        const response = await apiFetch('/api/admin/login', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password }),
+        })
+        const result = await readJson(response)
+        setLoginCodeSent(true)
+        setLoginEmail(result.email)
+        setLoginMessage(`A sign-in code was sent to ${result.email}. It expires in 10 minutes.`)
+        setPassword('')
+      } else {
+        const response = await apiFetch('/api/admin/login/verify', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, code: otp }),
+        })
+        const result = await readJson(response)
+        setCsrf(result.csrf_token)
+        setAuthenticated(true)
+        setOtp('')
+        setLoginCodeSent(false)
+        setLoginMessage('')
+        await fetchLeads(1, 'All enquiries')
+      }
     } catch (requestError) { setError(requestError.message) }
     finally { setBusy(false) }
   }
@@ -125,27 +151,77 @@ export default function Admin() {
     } catch (requestError) { setError(requestError.message) }
   }
 
+  async function requestPasswordCode(event) {
+    event.preventDefault()
+    setPasswordBusy(true)
+    setPasswordError('')
+    setPasswordMessage('')
+    try {
+      const response = await apiFetch('/api/admin/password-change/request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
+        body: JSON.stringify({ current_password: currentPassword }),
+      })
+      const result = await readJson(response)
+      setPasswordCodeSent(true)
+      setPasswordMessage(`A verification code was sent to ${result.email}. It expires in 10 minutes.`)
+    } catch (requestError) { setPasswordError(requestError.message) }
+    finally { setPasswordBusy(false) }
+  }
+
+  async function changePassword(event) {
+    event.preventDefault()
+    if (newPassword !== confirmPassword) {
+      setPasswordError('The new passwords do not match.')
+      return
+    }
+    setPasswordBusy(true)
+    setPasswordError('')
+    setPasswordMessage('')
+    try {
+      const response = await apiFetch('/api/admin/password-change/confirm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
+        body: JSON.stringify({ code: passwordCode, new_password: newPassword }),
+      })
+      const result = await readJson(response)
+      setCsrf(result.csrf_token)
+      setCurrentPassword('')
+      setPasswordCode('')
+      setNewPassword('')
+      setConfirmPassword('')
+      setPasswordCodeSent(false)
+      setPasswordMessage('Your password has been changed.')
+    } catch (requestError) { setPasswordError(requestError.message) }
+    finally { setPasswordBusy(false) }
+  }
+
   const setDraft = (leadId, key, value) => setDrafts((current) => ({
     ...current,
     [leadId]: { ...(current[leadId] || {}), [key]: value },
   }))
 
   return <main className="admin-shell">
-    <header className="admin-topbar"><a className="admin-brand" href="/">∞ <span>INFINITY <small>TRAVEL DESK</small></span></a>{isAuthenticated && <button className="admin-logout" onClick={signOut} disabled={busy}>Sign out</button>}</header>
+    <header className="admin-topbar"><a className="admin-brand" href="/"><img src="/infinity-logo.jpg" alt="Infinity Tours and Travel Agency"/><span>INFINITY <small>TRAVEL DESK</small></span></a>{isAuthenticated && <div className="admin-account-actions"><button className="admin-logout" onClick={() => { setPasswordPanelOpen((open) => !open); setPasswordCodeSent(false); setPasswordError(''); setPasswordMessage('') }} aria-expanded={passwordPanelOpen}>Change password</button><button className="admin-logout" onClick={signOut} disabled={busy}>Sign out</button></div>}</header>
     {!isAuthenticated ? <section className="admin-login">
       <span className="admin-eyebrow">STAFF ACCESS</span><h1>Lead dashboard</h1>
-      {!configured ? <div className="admin-alert" role="alert">Staff access hasn’t been configured on the server. Set a username, password hash, and authenticator secret in deployment settings.</div> : <>
-        <p>Sign in with the credentials and current authenticator code configured for your staff account.</p>
+      {!configured ? <div className="admin-alert" role="alert">Staff access hasn’t been configured on the server. Set the admin email, initial password, and SMTP email settings in deployment settings.</div> : <>
+        <p>{loginCodeSent ? `Enter the six-digit code sent to ${loginEmail}.` : 'Enter your admin email and password. We’ll email you a one-time sign-in code.'}</p>
         <form onSubmit={signIn}>
-          <label>Username<input name="username" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} required /></label>
-          <label>Password<input name="password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required /></label>
-          <label>Authenticator code<input name="otp" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength="6" value={otp} onChange={(event) => setOtp(event.target.value)} required /></label>
-          <button className="admin-primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in securely'}</button>
+          <label>Admin email<input name="username" type="email" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} required readOnly={loginCodeSent} /></label>
+          {!loginCodeSent ? <label>Password<input name="password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required /></label> : <label>Email verification code<input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength="6" value={otp} onChange={(event) => setOtp(event.target.value)} required /></label>}
+          <button className="admin-primary" disabled={busy}>{busy ? (loginCodeSent ? 'Verifying…' : 'Sending code…') : loginCodeSent ? 'Verify and sign in' : 'Email me a sign-in code'}</button>
+          {loginCodeSent && <button type="button" className="password-resend" onClick={() => { setLoginCodeSent(false); setOtp(''); setLoginMessage(''); setError('') }}>Back to password</button>}
         </form>
       </>}
+      {loginMessage && <p className="password-message" role="status">{loginMessage}</p>}
       {error && <p className="admin-error" role="alert">{error}</p>}
       <a className="admin-home-link" href="/">← Back to the public website</a>
     </section> : <section className="admin-dashboard">
+      {passwordPanelOpen && <section className="password-change-panel" aria-labelledby="password-change-title"><div className="password-change-heading"><div><span className="admin-eyebrow">ACCOUNT SECURITY</span><h2 id="password-change-title">Change password</h2></div><button type="button" className="password-panel-close" onClick={() => setPasswordPanelOpen(false)} aria-label="Close password change">×</button></div>
+        {!passwordCodeSent ? <form onSubmit={requestPasswordCode}><p>Confirm your current password. We’ll email a one-time code to your admin email address.</p><label>Current password<input type="password" autoComplete="current-password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} required/></label><button className="admin-primary" disabled={passwordBusy}>{passwordBusy ? 'Sending code…' : 'Send email code'}</button></form> : <form onSubmit={changePassword}><p>Enter the six-digit code from your email and choose a new password.</p><label>Email verification code<input inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength="6" value={passwordCode} onChange={(event) => setPasswordCode(event.target.value)} required/></label><label>New password<input type="password" autoComplete="new-password" minLength="12" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} required/><small>Use at least 12 characters, including a letter and a number.</small></label><label>Confirm new password<input type="password" autoComplete="new-password" minLength="12" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required/></label><div className="password-change-actions"><button className="admin-primary" disabled={passwordBusy}>{passwordBusy ? 'Changing password…' : 'Change password'}</button><button className="password-resend" type="button" disabled={passwordBusy} onClick={() => { setPasswordCodeSent(false); setPasswordCode(''); setPasswordError(''); setPasswordMessage('') }}>Send another code</button></div></form>}
+        {passwordMessage && <p className="password-message" role="status">{passwordMessage}</p>}{passwordError && <p className="admin-error" role="alert">{passwordError}</p>}
+      </section>}
       <div className="admin-heading"><div><span className="admin-eyebrow">INQUIRY MANAGEMENT</span><h1>Travel enquiries</h1><p>Review incoming trip requests, assign a team member and track each follow-up.</p></div><button className="admin-export" onClick={downloadCsv}>Export CSV ↓</button></div>
       <div className="admin-toolbar"><div className="admin-filters" aria-label="Filter enquiries">{['All enquiries', ...statusList].map((status) => <button key={status} className={filter === status ? 'active' : ''} onClick={() => { setFilter(status); void fetchLeads(1, status) }}>{status}</button>)}</div><span>{total} {total === 1 ? 'enquiry' : 'enquiries'}</span></div>
       {error && <p className="admin-error" role="alert">{error}</p>}

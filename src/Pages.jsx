@@ -36,7 +36,7 @@ function Header() {
   return <>
     <div className="announcement"><span>Thoughtfully planned journeys across Kenya &amp; East Africa</span><a href="/enquire">Start planning <span className="arrow">→</span></a></div>
     <header className="site-header"><div className="nav-wrap">
-      <a className="brand" href="/" aria-label="Infinity Tours and Travel Agency home"><span className="brand-symbol">∞</span><span className="brand-name">INFINITY <small>TOURS &amp; TRAVEL AGENCY</small></span></a>
+        <a className="brand" href="/" aria-label="Infinity Tours and Travel Agency home"><img className="brand-logo" src="/infinity-logo.jpg" alt="Infinity Tours and Travel Agency" /></a>
       <button className="menu-toggle" type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} onClick={() => setOpen(!open)}><span/><span/></button>
       <nav className={open ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
         <a href="/destinations" onClick={() => setOpen(false)}>Destinations</a><a href="/tours" onClick={() => setOpen(false)}>Safaris &amp; Tours</a><a href="/travel-styles" onClick={() => setOpen(false)}>Travel styles</a><a href="/about" onClick={() => setOpen(false)}>Our story</a><a href="/contact" onClick={() => setOpen(false)}>Contact</a><a className="button button-dark nav-cta" href="/enquire">Plan my trip <span className="arrow">↗</span></a>
@@ -47,7 +47,7 @@ function Header() {
 
 function Footer() {
   return <footer className="site-footer"><div className="footer-main page-width">
-    <div className="footer-brand"><a className="brand" href="/"><span className="brand-symbol">∞</span><span className="brand-name">INFINITY <small>TOURS &amp; TRAVEL AGENCY</small></span></a><p>Thoughtful travel planning, clear communication and memorable experiences across Kenya and East Africa.</p><a className="footer-mail" href="/enquire">Enquire about a trip <span className="arrow">↗</span></a><SocialLinks /></div>
+    <div className="footer-brand"><a className="brand" href="/" aria-label="Infinity Tours and Travel Agency home"><img className="brand-logo" src="/infinity-logo.jpg" alt="Infinity Tours and Travel Agency" /></a><p>Thoughtful travel planning, clear communication and memorable experiences across Kenya and East Africa.</p><a className="footer-mail" href="/enquire">Enquire about a trip <span className="arrow">↗</span></a><SocialLinks /></div>
     <div className="footer-column"><span>EXPLORE</span><a href="/destinations">Destinations</a><a href="/tours">Safaris &amp; Tours</a><a href="/travel-styles">Travel styles</a><a href="/travel-guide">Travel guide</a><a href="/faq">Frequently asked questions</a></div>
     <div className="footer-column"><span>INFINITY</span><a href="/about">Our story</a><a href="/enquire">Plan a trip</a><a href="/contact">Contact</a><a href="/privacy">Privacy notice</a><a href="/booking-information">Booking information</a></div>
     <div className="footer-news"><span>PLAN WITH CONFIDENCE</span><p>Tell us your dates and interests. We will help you explore the options.</p><a className="button button-sand" href="/contact">Talk to our team <span className="arrow">→</span></a></div>
