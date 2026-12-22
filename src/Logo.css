@@ -1,7 +1,8 @@
 /* --logo-h controls the artwork height; width follows the 720:424 aspect ratio. */
-.logo{--logo-h:84px;display:inline-flex;align-items:center;line-height:0}
+/* --logo-stretch widens the artwork horizontally (1 = original proportions). */
+.logo{--logo-h:84px;--logo-stretch:1.22;display:inline-flex;align-items:center;line-height:0}
 .logo picture{display:block}
-.logo-img{display:block;height:var(--logo-h);width:auto;max-width:none}
+.logo-img{display:block;height:var(--logo-h);width:calc(var(--logo-h)*1.698*var(--logo-stretch));max-width:none;object-fit:fill}
 .logo-light{padding:calc(var(--logo-h)*.11) calc(var(--logo-h)*.16);background:#fbfaf7;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .footer-brand .logo{--logo-h:96px}
 @media(max-width:1050px){.logo{--logo-h:74px}.footer-brand .logo{--logo-h:88px}}
