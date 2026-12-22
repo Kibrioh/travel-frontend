@@ -18,5 +18,5 @@
 .password-message{margin:14px 0 0;padding:11px 13px;background:#edf5ef;border-left:3px solid #4d8061;color:#315e42;font-size:12px}
 @media(max-width:700px){.admin-topbar{height:70px;padding-inline:16px}.admin-account-actions{gap:6px}.admin-logout{padding:9px 10px;font-size:11px}.password-change-panel{padding:18px}.password-change-actions{align-items:flex-start;flex-direction:column}}
 
-.admin-brand .logo{--logo-bg:#123a32}
-@media(max-width:700px){.admin-brand .logo{--logo-h:30px}}
+.admin-brand .logo{--logo-h:56px}
+@media(max-width:700px){.admin-brand .logo{--logo-h:40px}}
