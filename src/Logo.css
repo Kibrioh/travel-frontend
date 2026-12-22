@@ -1,0 +1,15 @@
+.logo{--logo-forest:#173d32;--logo-gold:#c49a52;--logo-text:#173d32;--logo-sub:#9a7a3c;--logo-bg:#fbfaf7;--logo-h:46px;display:inline-flex;align-items:center;gap:calc(var(--logo-h)*.26);line-height:1;white-space:nowrap}
+.logo-light{--logo-forest:#7fb89a;--logo-text:#fff;--logo-sub:#d9bd82;--logo-bg:#102d25}
+.logo-mark{display:block;flex:none;height:var(--logo-h);width:calc(var(--logo-h)*1.6);overflow:visible}
+.logo-mark path{fill:none;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round}
+.logo-mark .logo-forest{stroke:var(--logo-forest)}
+.logo-mark .logo-gold{stroke:var(--logo-gold)}
+.logo-mark .logo-gap{stroke:var(--logo-bg);stroke-width:9;stroke-linecap:butt}
+.logo-mark .logo-over{stroke-linecap:butt}
+.logo-sun{fill:var(--logo-gold)}
+.logo-text{display:flex;flex-direction:column;gap:calc(var(--logo-h)*.14);padding-top:2px}
+.logo-name{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:calc(var(--logo-h)*.6);letter-spacing:.11em;text-transform:uppercase;color:var(--logo-text)}
+.logo-tagline{display:flex;align-items:center;gap:7px;font-family:'DM Sans',Arial,sans-serif;font-weight:700;font-size:calc(var(--logo-h)*.2);letter-spacing:.34em;text-transform:uppercase;color:var(--logo-sub)}
+.logo-tagline:after{content:'';flex:1;height:1px;min-width:10px;background:currentColor;opacity:.55}
+@media(max-width:760px){.logo{--logo-h:36px}}
+@media(max-width:360px){.logo{--logo-h:31px}.logo-name{letter-spacing:.08em}}
