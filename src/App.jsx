@@ -78,7 +78,6 @@ function App() {
   }
 
   return <>
-    <div className="announcement"><span>Thoughtfully planned journeys across Kenya &amp; East Africa</span><a href="/enquire">Start planning <Arrow /></a></div>
     <header className="site-header">
       <div className="nav-wrap">
         <BrandMark />

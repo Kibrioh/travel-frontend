@@ -35,7 +35,6 @@ const photo = (id, width = 1600) => `https://images.unsplash.com/${id}?auto=form
 function Header() {
   const [open, setOpen] = useState(false)
   return <>
-    <div className="announcement"><span>Thoughtfully planned journeys across Kenya &amp; East Africa</span><a href="/enquire">Start planning <span className="arrow">→</span></a></div>
     <header className="site-header"><div className="nav-wrap">
         <a className="brand" href="/" aria-label="Infinity Tours and Travel Agency home"><Logo /></a>
       <button className="menu-toggle" type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} onClick={() => setOpen(!open)}><span/><span/></button>
