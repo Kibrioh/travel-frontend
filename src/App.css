@@ -41,6 +41,8 @@
 .hero-actions{align-items:center;flex-wrap:wrap}
 .hero-actions>.button{flex:none;gap:10px;white-space:nowrap}
 .trip-finder{margin-top:22px}
+.brand-logo{display:block;width:clamp(190px,20vw,245px);height:58px;object-fit:cover;object-position:center 52%}
+.footer-brand .brand-logo{padding:7px 9px;background:#fff;border-radius:3px}
 .footer-socials nav{gap:9px}
 .footer-socials .social-icon-link{width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.32);border-radius:50%;color:rgba(255,255,255,.9);transition:background .2s,color .2s,border-color .2s}
 .footer-socials .social-icon-link:hover,.footer-socials .social-icon-link:focus-visible{background:#fff;border-color:#fff;color:var(--forest-dark)}
@@ -50,4 +52,4 @@
 .phone-row select{width:175px;max-width:60%;flex:0 0 175px}
 .floating-whatsapp-icon{width:49px;height:49px;padding:0;justify-content:center;border-radius:50%}
 .floating-whatsapp-icon .whatsapp-icon{width:25px;height:25px}
-@media(max-width:760px){.hero-note{display:none}.hero-actions>.button{padding-inline:16px}.footer-socials .social-icon-link{width:38px;height:38px}}
+@media(max-width:760px){.hero-note{display:none}.hero-actions>.button{padding-inline:16px}.footer-socials .social-icon-link{width:38px;height:38px}.brand-logo{width:190px;height:45px}}
