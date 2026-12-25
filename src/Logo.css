@@ -1,9 +1,8 @@
-/* --logo-h controls the artwork height; width follows the 720:689 aspect ratio. */
-/* --logo-stretch widens the artwork horizontally (1 = original proportions). */
-.logo{--logo-h:84px;--logo-stretch:1.22;display:inline-flex;align-items:center;line-height:0}
-.logo picture{display:block}
-.logo-img{display:block;height:var(--logo-h);width:calc(var(--logo-h)*1.045*var(--logo-stretch));max-width:none;object-fit:fill}
-.logo-light{padding:calc(var(--logo-h)*.11) calc(var(--logo-h)*.16);background:#fbfaf7;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-@media(max-width:1050px){.logo{--logo-h:74px}}
-@media(max-width:760px){.logo{--logo-h:58px}}
-@media(max-width:360px){.logo{--logo-h:52px}}
+/* --logo-h sets the emblem height; everything else scales with it in proportion. */
+.logo{--logo-h:66px;display:inline-flex;align-items:center;gap:calc(var(--logo-h)*.2);line-height:1}
+.logo img{display:block;width:auto;max-width:none}
+.infinity-emblem{height:var(--logo-h)}
+.logo-name{display:flex;flex-direction:column;align-items:center;gap:calc(var(--logo-h)*.08)}
+.infinity-wordmark{height:calc(var(--logo-h)*.68)}
+.logo-sub{font-family:var(--sans);font-size:calc(var(--logo-h)*.145);font-weight:600;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;color:#06306b}
+.logo-light{--logo-h:50px;padding:9px 15px;background:#fbfaf7;border-radius:4px}
