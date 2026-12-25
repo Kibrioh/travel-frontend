@@ -3,6 +3,7 @@ import './App.css'
 import { siteUrl, socialProfiles, SocialLinks, whatsappNumber } from './siteConfig.jsx'
 import { WhatsAppIcon } from './SocialIcons.jsx'
 import Logo from './Logo.jsx'
+import { ClientReviews, GoogleRating, PartnersMarquee, SafariExperiences } from './HomeSections.jsx'
 
 const destinations = [
   { name: 'Maasai Mara', country: 'KENYA · WILDLIFE', text: 'Golden grasslands, big skies and unforgettable game drives.', image: 'photo-1516026672322-bc52d61a55d5', position: 'center' },
@@ -28,9 +29,9 @@ function Arrow({ diagonal = false }) {
   return <span aria-hidden="true" className="arrow">{diagonal ? '↗' : '→'}</span>
 }
 
-function BrandMark({ tone = 'dark' }) {
+function BrandMark() {
   return <a className="brand" href="/" aria-label="Infinity Tours and Travel Agency home">
-    <Logo tone={tone} />
+    <Logo />
   </a>
 }
 
@@ -83,7 +84,7 @@ function App() {
         <BrandMark />
         <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-controls="primary-menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span /><span /></button>
         <nav id="primary-menu" className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
-          <a onClick={() => setMenuOpen(false)} href="/destinations">Destinations</a><a onClick={() => setMenuOpen(false)} href="/tours">Safaris &amp; Tours</a><a onClick={() => setMenuOpen(false)} href="/travel-styles">Travel styles</a><a onClick={() => setMenuOpen(false)} href="/about">Our story</a><a onClick={() => setMenuOpen(false)} href="/contact">Contact</a>
+          <a onClick={() => setMenuOpen(false)} href="/destinations">Destinations</a><a onClick={() => setMenuOpen(false)} href="/tours">Safaris &amp; Tours</a><a onClick={() => setMenuOpen(false)} href="/accommodation">Accommodation</a><a onClick={() => setMenuOpen(false)} href="/travel-styles">Travel styles</a><a onClick={() => setMenuOpen(false)} href="/about">Our story</a><a onClick={() => setMenuOpen(false)} href="/contact">Contact</a>
           <a className="button button-dark nav-cta" href="/enquire">Plan my trip <Arrow diagonal /></a>
         </nav>
       </div>
@@ -134,6 +135,8 @@ function App() {
         </div>
       </section>
 
+      <SafariExperiences />
+
       <section className="planning-steps section-pad page-width" aria-labelledby="planning-steps-title">
         <div className="planning-steps-heading"><span className="eyebrow">A CLEAR WAY FORWARD</span><h2 id="planning-steps-title">From first idea to a trip you can review.</h2><p>You can start with a destination, a sample itinerary or just the kind of experience you want.</p></div>
         <ol className="planning-steps-grid">
@@ -143,10 +146,13 @@ function App() {
         </ol>
       </section>
 
+      <GoogleRating />
+      <ClientReviews />
+
       <section className="home-cta"><div className="page-width home-cta-inner"><div><span className="eyebrow">NEED A HAND CHOOSING?</span><h2>Tell us what you have in mind.</h2><p>A destination, a date range or even a rough idea is enough to get started.</p></div><div className="home-cta-actions"><a className="button button-sand" href="/enquire">Plan my trip <Arrow diagonal /></a><a className="text-link" href="/travel-styles">Explore travel styles <Arrow /></a></div></div></section>
     </main>
 
-    <footer className="site-footer" id="footer"><div className="footer-main page-width"><div className="footer-brand"><BrandMark tone="light" /><p>Thoughtful travel planning, clear communication and memorable experiences across Kenya and East Africa.</p><a className="footer-mail" href="/enquire">Enquire about a trip <Arrow diagonal /></a><SocialLinks /></div><div className="footer-column"><span>EXPLORE</span><a href="/destinations">Destinations</a><a href="/tours">Safaris &amp; Tours</a><a href="/travel-styles">Travel styles</a><a href="/travel-guide">Travel guide</a><a href="/faq">Frequently asked questions</a></div><div className="footer-column"><span>INFINITY</span><a href="/about">Our story</a><a href="/enquire">Plan a trip</a><a href="/contact">Contact</a><a href="/privacy">Privacy notice</a><a href="/booking-information">Booking information</a></div><div className="footer-news"><span>PLAN WITH CONFIDENCE</span><p>Tell us your dates and interests. We will help you explore the options.</p><a className="button button-sand" href="/contact">Talk to our team <Arrow diagonal /></a></div></div>
+    <footer className="site-footer" id="footer"><PartnersMarquee /><div className="footer-main page-width"><div className="footer-brand"><p>Thoughtful travel planning, clear communication and memorable experiences across Kenya and East Africa.</p><a className="footer-mail" href="/enquire">Enquire about a trip <Arrow diagonal /></a><SocialLinks /></div><div className="footer-column"><span>EXPLORE</span><a href="/destinations">Destinations</a><a href="/tours">Safaris &amp; Tours</a><a href="/accommodation">Accommodation</a><a href="/travel-styles">Travel styles</a><a href="/travel-guide">Travel guide</a><a href="/faq">Frequently asked questions</a></div><div className="footer-column"><span>INFINITY</span><a href="/about">Our story</a><a href="/enquire">Plan a trip</a><a href="/contact">Contact</a><a href="/privacy">Privacy notice</a><a href="/booking-information">Booking information</a></div><div className="footer-news"><span>PLAN WITH CONFIDENCE</span><p>Tell us your dates and interests. We will help you explore the options.</p><a className="button button-sand" href="/contact">Talk to our team <Arrow diagonal /></a></div></div>
       <div className="footer-bottom page-width"><span>© {new Date().getFullYear()} Infinity Tours and Travel Agency</span><span>Explore beyond. Experience more.</span><div><a href="/privacy">Privacy</a><a href="/booking-information">Booking information</a></div></div>
     </footer>
     <a className={whatsappNumber ? 'floating-whatsapp floating-whatsapp-icon' : 'floating-whatsapp'} href={waLink('Kenya')} aria-label={whatsappNumber ? 'Chat with Infinity Tours and Travel on WhatsApp' : 'Start a trip enquiry'} title={whatsappNumber ? 'Chat on WhatsApp' : 'Plan a trip'}>{whatsappNumber ? <WhatsAppIcon/> : <b>Plan a trip</b>}</a>
