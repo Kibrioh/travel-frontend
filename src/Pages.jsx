@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import './App.css'
 import './Pages.css'
 import { businessEmail, businessLocation, businessPhone, siteUrl, socialProfiles, SocialLinks, whatsappNumber } from './siteConfig.jsx'
 import TripEnquirySection from './TripEnquirySection.jsx'
-import Logo from './Logo.jsx'
+import SiteHeader from './SiteHeader.jsx'
 import { PartnersMarquee, SafariExperiences } from './HomeSections.jsx'
 import { AccommodationContent, ExperienceContent } from './ExtraPages.jsx'
 import { safariExperiences } from './siteContent.js'
@@ -34,19 +34,6 @@ const styles = [
 ]
 
 const photo = (id, width = 1600) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`
-
-function Header() {
-  const [open, setOpen] = useState(false)
-  return <>
-    <header className="site-header"><div className="nav-wrap">
-        <a className="brand" href="/" aria-label="Infinity Tours and Travel Agency home"><Logo /></a>
-      <button className="menu-toggle" type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} onClick={() => setOpen(!open)}><span/><span/></button>
-      <nav className={open ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
-        <a href="/destinations" onClick={() => setOpen(false)}>Destinations</a><a href="/tours" onClick={() => setOpen(false)}>Safaris &amp; Tours</a><a href="/accommodation" onClick={() => setOpen(false)}>Accommodation</a><a href="/travel-styles" onClick={() => setOpen(false)}>Travel styles</a><a href="/about" onClick={() => setOpen(false)}>Our story</a><a href="/contact" onClick={() => setOpen(false)}>Contact</a><a className="button button-dark nav-cta" href="/enquire">Plan my trip <span className="arrow">↗</span></a>
-      </nav>
-    </div></header>
-  </>
-}
 
 function Footer() {
   return <footer className="site-footer"><PartnersMarquee /><div className="footer-main page-width">
@@ -80,7 +67,7 @@ function PageShell({ eyebrow, title, intro, image, children, crumb = 'Explore' }
       }
     }
   }, [title, intro])
-  return <><Header/><main>
+  return <><SiteHeader/><main>
     <section className="inner-hero" style={{ '--inner-image': `url("${photo(image)}")` }}><div className="page-width inner-hero-copy"><div className="breadcrumbs"><a href="/">Home</a><span>/</span><span>{crumb}</span></div><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{intro}</p></div></section>
     {children}
   </main><Footer/><a className="floating-whatsapp" href="/enquire"><span>◉</span><b>Plan a trip</b></a></>
