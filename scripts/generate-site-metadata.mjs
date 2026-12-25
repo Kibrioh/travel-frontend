@@ -8,7 +8,7 @@ const siteUrl = rawSiteUrl ? new URL(rawSiteUrl.startsWith('http') ? rawSiteUrl 
 const outputDir = resolve('dist')
 
 const pages = [
-  '/', '/destinations', '/tours', '/travel-styles', '/about', '/contact', '/enquire', '/travel-guide', '/faq', '/privacy', '/booking-information',
+  '/', '/destinations', '/tours', '/accommodation', '/safaris/night', '/safaris/balloon', '/safaris/air', '/travel-styles', '/about', '/contact', '/enquire', '/travel-guide', '/faq', '/privacy', '/booking-information',
   ...['maasai-mara', 'amboseli', 'diani-beach', 'mount-kenya', 'tsavo', 'samburu'].map((slug) => `/destinations/${slug}`),
   ...['maasai-mara-safari', 'amboseli-tsavo', 'kenya-coast-escape', 'kenya-safari-adventure'].map((slug) => `/tours/${slug}`),
 ]
