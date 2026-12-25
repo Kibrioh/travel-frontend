@@ -18,8 +18,8 @@
 .password-message{margin:14px 0 0;padding:11px 13px;background:#edf5ef;border-left:3px solid #4d8061;color:#315e42;font-size:15.5px}
 @media(max-width:700px){.admin-topbar{height:70px;padding-inline:16px}.admin-account-actions{gap:6px}.admin-logout{padding:9px 10px;font-size:15px}.password-change-panel{padding:18px}.password-change-actions{align-items:flex-start;flex-direction:column}}
 
-.admin-brand .logo{--logo-h:76px}
-@media(max-width:700px){.admin-brand .logo{--logo-h:62px}.admin-brand .logo-tagline{display:none}}
+.admin-brand .logo{--logo-h:62px}
+@media(max-width:700px){.admin-brand .logo{--logo-h:50px;padding-inline:8px}.admin-brand .logo-sub{display:none}}
 .admin-views{display:flex;gap:8px;margin-bottom:28px}
 .admin-views button{padding:11px 18px;border:1px solid #b8c9c0;border-radius:5px;background:#fff;color:#174b3d;font-size:16px;cursor:pointer}
 .admin-views button[aria-pressed=true]{background:#174b3d;color:#fff}
