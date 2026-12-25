@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import { siteUrl, socialProfiles, SocialLinks, whatsappNumber } from './siteConfig.jsx'
 import { WhatsAppIcon } from './SocialIcons.jsx'
-import Logo from './Logo.jsx'
+import SiteHeader from './SiteHeader.jsx'
 import { ClientReviews, GoogleRating, PartnersMarquee, SafariExperiences } from './HomeSections.jsx'
 
 const destinations = [
@@ -29,12 +29,6 @@ function Arrow({ diagonal = false }) {
   return <span aria-hidden="true" className="arrow">{diagonal ? '↗' : '→'}</span>
 }
 
-function BrandMark() {
-  return <a className="brand" href="/" aria-label="Infinity Tours and Travel Agency home">
-    <Logo />
-  </a>
-}
-
 function SectionIntro({ eyebrow, title, copy, link, href }) {
   return <div className="section-intro">
     <div><span className="eyebrow">{eyebrow}</span><h2>{title}</h2></div>
@@ -43,7 +37,6 @@ function SectionIntro({ eyebrow, title, copy, link, href }) {
 }
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
   const [tripStyle, setTripStyle] = useState('Any experience')
 
   useEffect(() => {
@@ -79,16 +72,7 @@ function App() {
   }
 
   return <>
-    <header className="site-header">
-      <div className="nav-wrap">
-        <BrandMark />
-        <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-controls="primary-menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span /><span /></button>
-        <nav id="primary-menu" className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
-          <a onClick={() => setMenuOpen(false)} href="/destinations">Destinations</a><a onClick={() => setMenuOpen(false)} href="/tours">Safaris &amp; Tours</a><a onClick={() => setMenuOpen(false)} href="/accommodation">Accommodation</a><a onClick={() => setMenuOpen(false)} href="/travel-styles">Travel styles</a><a onClick={() => setMenuOpen(false)} href="/about">Our story</a><a onClick={() => setMenuOpen(false)} href="/contact">Contact</a>
-          <a className="button button-dark nav-cta" href="/enquire">Plan my trip <Arrow diagonal /></a>
-        </nav>
-      </div>
-    </header>
+    <SiteHeader />
 
     <main>
       <section className="hero" id="home">
