@@ -1,8 +1,12 @@
-/* --logo-h sets the emblem height; everything else scales with it in proportion. */
-.logo{--logo-h:66px;display:inline-flex;align-items:center;gap:calc(var(--logo-h)*.2);line-height:1}
-.logo img{display:block;width:auto;max-width:none}
-.infinity-emblem{height:var(--logo-h)}
-.logo-name{display:flex;flex-direction:column;align-items:center;gap:calc(var(--logo-h)*.08)}
-.infinity-wordmark{height:calc(var(--logo-h)*.68)}
-.logo-sub{font-family:var(--sans);font-size:calc(var(--logo-h)*.145);font-weight:600;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;color:#06306b}
-.logo-light{--logo-h:50px;padding:9px 15px;background:#fbfaf7;border-radius:4px}
+/* --logo-h sets the diameter of the round badge; everything else scales with it. */
+.logo{--logo-h:92px;display:inline-flex;align-items:center;gap:calc(var(--logo-h)*.15);line-height:1}
+.logo img{display:block;height:auto;max-width:none}
+.logo-round{display:flex;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--logo-h)*.01);width:var(--logo-h);height:var(--logo-h);border-radius:50%;background:#fff;border:2px solid #c49a52;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px rgba(196,154,82,.45)}
+.infinity-emblem{width:calc(var(--logo-h)*.7)}
+.infinity-wordmark{width:calc(var(--logo-h)*.69)}
+.logo-words{display:flex;flex-direction:column;gap:calc(var(--logo-h)*.1);white-space:nowrap}
+.logo-tagline{font-family:'Playfair Display',Georgia,serif;font-size:calc(var(--logo-h)*.225);font-weight:600;line-height:1.16;letter-spacing:-.01em;color:#06306b}
+.logo-tagline em{display:block;font-weight:500;color:#96691c}
+.logo-sub{padding-top:calc(var(--logo-h)*.085);border-top:1px solid rgba(196,154,82,.6);font-family:'DM Sans',Arial,sans-serif;font-size:max(9px,calc(var(--logo-h)*.108));font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#06306b}
+.logo-light .logo-tagline,.logo-light .logo-sub{color:#fbfaf7}
+.logo-light .logo-tagline em{color:#e4c98f}

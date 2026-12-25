@@ -1,0 +1,47 @@
+.planner-loading{min-height:300px;font-size:17px;color:var(--muted)}
+.planner{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.8fr);gap:clamp(28px,4vw,56px);align-items:start}
+.planner-form h2,.planner-compare h2{font:500 38px/1.2 var(--serif);color:var(--forest);margin:0 0 24px}
+.planner fieldset{border:0;margin:0 0 30px;padding:0;min-width:0}
+.planner legend{padding:0;margin-bottom:12px;font-weight:600;font-size:16px;color:var(--forest)}
+.planner select{min-height:48px;padding:0 12px;border:1px solid #d5d6cd;background:#fff;color:var(--ink);font-size:16px;border-radius:0}
+.planner-stop{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.planner-stop>span{font:500 21px var(--serif);color:var(--gold);width:16px}
+.planner-stop>select{flex:1;min-width:0}
+.stepper{display:flex;align-items:center;gap:10px;font-size:15px}
+.stepper>div{display:flex;align-items:center;border:1px solid #d5d6cd;background:#fff}
+.stepper button{width:42px;height:46px;border:0;background:none;font-size:20px;color:var(--forest)}
+.stepper button:disabled{opacity:.3;cursor:default}
+.stepper output{min-width:26px;text-align:center;font-weight:600}
+.planner-remove{width:36px;height:36px;border:0;background:none;font-size:23px;color:var(--muted)}
+.planner-add{margin-top:14px;padding:8px 0;border:0;background:none;color:#7a5c25;font-weight:600;font-size:15px}
+.planner-row{display:flex;flex-wrap:wrap;gap:22px;margin-bottom:30px}
+.planner-row .stepper,.planner-month{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:15px;font-weight:600;color:var(--forest)}
+.choices>div{display:flex;flex-wrap:wrap;gap:10px}
+.choices label{display:flex;align-items:center;gap:9px;min-height:48px;padding:8px 16px;border:1px solid #d5d6cd;background:#fff;font-size:15px;cursor:pointer}
+.choices label.is-chosen{border-color:var(--forest);background:#edf2ec}
+.choices label.is-unavailable{cursor:not-allowed;background:none;color:#747b73}
+.choices input{accent-color:var(--forest);width:16px;height:16px;flex:none}
+.choices small{display:block;font-size:13px;line-height:1.4}
+.planner-result{position:sticky;top:100px;padding:30px;background:var(--forest);color:#fff}
+.planner-result .eyebrow{color:#e4c98f}
+.planner-total{margin:12px 0 18px}
+.planner-total strong{display:block;font:500 54px/1.1 var(--serif)}
+.planner-total span{font-size:15px;color:rgba(255,255,255,.8)}
+.planner-result ul{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid rgba(255,255,255,.2)}
+.planner-result li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:15px}
+.planner-result li small{display:block;font-size:13px;color:rgba(255,255,255,.7)}
+.planner-result li b{font-weight:600;font-variant-numeric:tabular-nums}
+.planner-note{margin:0 0 8px;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.78)}
+.planner-error{padding:12px 14px;background:rgba(255,255,255,.1);border-left:3px solid #e4c98f;font-size:15px}
+.planner-result .button{width:100%;margin-top:14px}
+.planner-save{width:100%;min-height:46px;margin-top:10px;border:1px solid rgba(255,255,255,.45);background:none;color:#fff;font-size:15px}
+.planner-save:disabled{opacity:.6;cursor:default}
+.planner-compare{margin-top:66px}
+.planner-compare>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.planner-compare article{padding:24px;background:#fff;border:1px solid #e9e7df}
+.planner-compare h3{margin:0;font-size:15px;color:#7a5c25}
+.planner-compare p{margin:6px 0;font-size:15px;color:var(--muted)}
+.planner-compare .compare-total{font:500 36px var(--serif);color:var(--forest)}
+.planner-compare article button{margin:10px 18px 0 0;padding:4px 0;border:0;border-bottom:1px solid #a89772;background:none;color:var(--forest);font-size:14px;font-weight:600}
+@media(max-width:900px){.planner{grid-template-columns:1fr}.planner-result{position:static}.planner-compare>div{grid-template-columns:1fr}}
+@media(max-width:520px){.planner-stop{flex-wrap:wrap;gap:10px}.planner-stop>select{flex-basis:calc(100% - 30px)}.planner-stop .stepper{margin-left:26px}.planner-remove{margin-left:auto}.planner-result{padding:24px 20px}}

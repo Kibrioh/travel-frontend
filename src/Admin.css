@@ -18,5 +18,17 @@
 .password-message{margin:14px 0 0;padding:11px 13px;background:#edf5ef;border-left:3px solid #4d8061;color:#315e42;font-size:15.5px}
 @media(max-width:700px){.admin-topbar{height:70px;padding-inline:16px}.admin-account-actions{gap:6px}.admin-logout{padding:9px 10px;font-size:15px}.password-change-panel{padding:18px}.password-change-actions{align-items:flex-start;flex-direction:column}}
 
-.admin-brand .logo{--logo-h:56px}
-@media(max-width:700px){.admin-brand .logo{--logo-h:40px}}
+.admin-brand .logo{--logo-h:64px}
+@media(max-width:700px){.admin-brand .logo{--logo-h:54px}.admin-brand .logo-words{display:none}}
+.admin-views{display:flex;gap:8px;margin-bottom:28px}
+.admin-views button{padding:11px 18px;border:1px solid #b8c9c0;border-radius:5px;background:#fff;color:#174b3d;font-size:16px;cursor:pointer}
+.admin-views button[aria-pressed=true]{background:#174b3d;color:#fff}
+.price-editor section{margin-bottom:22px;padding:20px 22px;background:#fff;border:1px solid #e0e8e2;border-radius:8px}
+.price-editor h2{margin:0 0 10px;font:600 23px 'Playfair Display',serif}
+.price-editor section>div{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.price-editor label{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #edf0ed;font-size:16px}
+.price-editor label small{display:block;font-size:14px;color:#60746d}
+.price-editor input{width:120px;flex:none;box-sizing:border-box;padding:9px 10px;border:1px solid #ccd8d1;border-radius:5px;font:inherit;text-align:right}
+.price-save{position:sticky;bottom:0;display:flex;align-items:center;justify-content:flex-end;gap:18px;padding:14px 0;background:#f4f7f4;font-size:16px}
+.price-save button{width:auto;margin:0}
+@media(max-width:760px){.price-editor section>div{grid-template-columns:1fr}}

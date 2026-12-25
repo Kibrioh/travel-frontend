@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import './Admin.css'
 import { apiFetch } from './api.js'
 import Logo from './Logo.jsx'
+import AdminPrices from './AdminPrices.jsx'
 
 const statusList = ['New', 'Contacted', 'Quotation Sent', 'Confirmed', 'Completed', 'Closed']
 
@@ -41,6 +42,7 @@ export default function Admin() {
   const [total, setTotal] = useState(0)
   const [page, setPage] = useState(1)
   const [saving, setSaving] = useState(null)
+  const [view, setView] = useState('enquiries')
 
   const fetchLeads = useCallback(async (nextPage = 1, selectedFilter = 'All enquiries', append = false) => {
     setBusy(true)
@@ -226,6 +228,8 @@ export default function Admin() {
         {!passwordCodeSent ? <form onSubmit={requestPasswordCode}><p>Confirm your current password. We’ll email a one-time code to your admin email address.</p><label>Current password<input type="password" autoComplete="current-password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} required/></label><button className="admin-primary" disabled={passwordBusy}>{passwordBusy ? 'Sending code…' : 'Send email code'}</button></form> : <form onSubmit={changePassword}><p>Enter the six-digit code from your email and choose a new password.</p><label>Email verification code<input inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength="6" value={passwordCode} onChange={(event) => setPasswordCode(event.target.value)} required/></label><label>New password<input type="password" autoComplete="new-password" minLength="12" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} required/><small>Use at least 12 characters, including a letter and a number.</small></label><label>Confirm new password<input type="password" autoComplete="new-password" minLength="12" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required/></label><div className="password-change-actions"><button className="admin-primary" disabled={passwordBusy}>{passwordBusy ? 'Changing password…' : 'Change password'}</button><button className="password-resend" type="button" disabled={passwordBusy} onClick={() => { setPasswordCodeSent(false); setPasswordCode(''); setPasswordError(''); setPasswordMessage('') }}>Send another code</button></div></form>}
         {passwordMessage && <p className="password-message" role="status">{passwordMessage}</p>}{passwordError && <p className="admin-error" role="alert">{passwordError}</p>}
       </section>}
+      <div className="admin-views"><button type="button" aria-pressed={view === 'enquiries'} onClick={() => setView('enquiries')}>Enquiries</button><button type="button" aria-pressed={view === 'prices'} onClick={() => setView('prices')}>Prices</button></div>
+      {view === 'prices' ? <AdminPrices csrf={csrf} /> : <>
       <div className="admin-heading"><div><span className="admin-eyebrow">INQUIRY MANAGEMENT</span><h1>Travel enquiries</h1><p>Review incoming trip requests, assign a team member and track each follow-up.</p></div><button className="admin-export" onClick={downloadCsv}>Export CSV ↓</button></div>
       <div className="admin-toolbar"><div className="admin-filters" aria-label="Filter enquiries">{['All enquiries', ...statusList].map((status) => <button key={status} className={filter === status ? 'active' : ''} onClick={() => { setFilter(status); void fetchLeads(1, status) }}>{status}</button>)}</div><span>{total} {total === 1 ? 'enquiry' : 'enquiries'}</span></div>
       {error && <p className="admin-error" role="alert">{error}</p>}
@@ -237,6 +241,7 @@ export default function Admin() {
       </article>)}</div>}
       {leads.length < total && <button className="admin-load-more" disabled={busy} onClick={() => void fetchLeads(page + 1, filter, true)}>Load more enquiries</button>}
       <p className="admin-privacy">Enquiries contain personal contact details. Export only when needed and store exports securely.</p>
+      </>}
     </section>}
   </main>
 }

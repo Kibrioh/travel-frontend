@@ -3,6 +3,7 @@ import './App.css'
 import { siteUrl, socialProfiles, SocialLinks, whatsappNumber } from './siteConfig.jsx'
 import { WhatsAppIcon } from './SocialIcons.jsx'
 import SiteHeader from './SiteHeader.jsx'
+import ChatWidget from './ChatWidget.jsx'
 import { ClientReviews, GoogleRating, PartnersMarquee, SafariExperiences } from './HomeSections.jsx'
 
 const destinations = [
@@ -133,13 +134,14 @@ function App() {
       <GoogleRating />
       <ClientReviews />
 
-      <section className="home-cta"><div className="page-width home-cta-inner"><div><span className="eyebrow">NEED A HAND CHOOSING?</span><h2>Tell us what you have in mind.</h2><p>A destination, a date range or even a rough idea is enough to get started.</p></div><div className="home-cta-actions"><a className="button button-sand" href="/enquire">Plan my trip <Arrow diagonal /></a><a className="text-link" href="/travel-styles">Explore travel styles <Arrow /></a></div></div></section>
+      <section className="home-cta"><div className="page-width home-cta-inner"><div><span className="eyebrow">NEED A HAND CHOOSING?</span><h2>Tell us what you have in mind.</h2><p>A destination, a date range or even a rough idea is enough to get started.</p></div><div className="home-cta-actions"><a className="button button-sand" href="/enquire">Plan my trip <Arrow diagonal /></a><a className="text-link" href="/trip-planner">Estimate the cost <Arrow /></a></div></div></section>
     </main>
 
-    <footer className="site-footer" id="footer"><PartnersMarquee /><div className="footer-main page-width"><div className="footer-brand"><p>Thoughtful travel planning, clear communication and memorable experiences across Kenya and East Africa.</p><a className="footer-mail" href="/enquire">Enquire about a trip <Arrow diagonal /></a><SocialLinks /></div><div className="footer-column"><span>EXPLORE</span><a href="/destinations">Destinations</a><a href="/tours">Safaris &amp; Tours</a><a href="/accommodation">Accommodation</a><a href="/travel-styles">Travel styles</a><a href="/travel-guide">Travel guide</a><a href="/faq">Frequently asked questions</a></div><div className="footer-column"><span>INFINITY</span><a href="/about">Our story</a><a href="/enquire">Plan a trip</a><a href="/contact">Contact</a><a href="/privacy">Privacy notice</a><a href="/booking-information">Booking information</a></div><div className="footer-news"><span>PLAN WITH CONFIDENCE</span><p>Tell us your dates and interests. We will help you explore the options.</p><a className="button button-sand" href="/contact">Talk to our team <Arrow diagonal /></a></div></div>
+    <footer className="site-footer" id="footer"><PartnersMarquee /><div className="footer-main page-width"><div className="footer-brand"><p>Thoughtful travel planning, clear communication and memorable experiences across Kenya and East Africa.</p><a className="footer-mail" href="/enquire">Enquire about a trip <Arrow diagonal /></a><SocialLinks /></div><div className="footer-column"><span>EXPLORE</span><a href="/destinations">Destinations</a><a href="/tours">Safaris &amp; Tours</a><a href="/accommodation">Accommodation</a><a href="/trip-planner">Trip cost planner</a><a href="/travel-styles">Travel styles</a><a href="/travel-guide">Travel guide</a><a href="/faq">Frequently asked questions</a></div><div className="footer-column"><span>INFINITY</span><a href="/about">Our story</a><a href="/enquire">Plan a trip</a><a href="/contact">Contact</a><a href="/privacy">Privacy notice</a><a href="/booking-information">Booking information</a></div><div className="footer-news"><span>PLAN WITH CONFIDENCE</span><p>Tell us your dates and interests. We will help you explore the options.</p><a className="button button-sand" href="/contact">Talk to our team <Arrow diagonal /></a></div></div>
       <div className="footer-bottom page-width"><span>© {new Date().getFullYear()} Infinity Tours and Travel Agency</span><span>Explore beyond. Experience more.</span><div><a href="/privacy">Privacy</a><a href="/booking-information">Booking information</a></div></div>
     </footer>
-    <a className={whatsappNumber ? 'floating-whatsapp floating-whatsapp-icon' : 'floating-whatsapp'} href={waLink('Kenya')} aria-label={whatsappNumber ? 'Chat with Infinity Tours and Travel on WhatsApp' : 'Start a trip enquiry'} title={whatsappNumber ? 'Chat on WhatsApp' : 'Plan a trip'}>{whatsappNumber ? <WhatsAppIcon/> : <b>Plan a trip</b>}</a>
+    {whatsappNumber && <a className="floating-whatsapp floating-whatsapp-icon" href={waLink('Kenya')} aria-label="Chat with Infinity Tours and Travel on WhatsApp" title="Chat on WhatsApp"><WhatsAppIcon/></a>}
+    <ChatWidget />
   </>
 }
 
