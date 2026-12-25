@@ -6,9 +6,9 @@
 .top-bar a:hover{color:#e4c98f}
 .site-header.site-header{height:122px;border-bottom:1px solid rgba(196,154,82,.45);transition:height .25s,box-shadow .25s}
 .site-header .logo{--logo-h:106px}
-.site-header .logo-round,.site-header .logo img{transition:width .25s,height .25s}
+.site-header .logo img{transition:width .25s}
 .site-header.is-compact{height:90px;box-shadow:0 8px 28px rgba(16,45,37,.09)}
-.site-header.is-compact .logo{--logo-h:78px}
+.site-header.is-compact .logo{--logo-h:76px}
 .site-header .main-nav{gap:clamp(17px,2vw,34px);font-size:15px;white-space:nowrap}
 .main-nav>a:not(.button){position:relative;padding:8px 0}
 .main-nav>a:not(.button):after{content:'';position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s}
@@ -32,4 +32,3 @@
 @media(max-width:360px){.site-header .logo{--logo-h:80px}}
 @media(min-width:761px){.hero-note{bottom:112px}}
 @media(min-width:1141px){.main-nav>.phone-only{display:none}}
-@media(min-width:1141px) and (max-width:1360px){.site-header .logo{gap:12px}.site-header .logo-tagline{font-size:16.5px}}
