@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import './SiteHeader.css'
 import Logo from './Logo.jsx'
 
-const links = [['/destinations', 'Destinations'], ['/tours', 'Safaris & Tours'], ['/accommodation', 'Accommodation'], ['/trip-planner', 'Trip planner'], ['/travel-styles', 'Travel styles'], ['/about', 'Our story'], ['/contact', 'Contact']]
+const links = [['/', 'Home'], ['/destinations', 'Destinations'], ['/tours', 'Safaris & Tours'], ['/accommodation', 'Accommodation'], ['/trip-planner', 'Trip planner'], ['/travel-styles', 'Travel styles'], ['/about', 'Our story'], ['/contact', 'Contact']]
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false)

@@ -13,7 +13,9 @@
 .main-nav>a:not(.button){position:relative;padding:8px 0}
 .main-nav>a:not(.button):after{content:'';position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .main-nav>a:not(.button):hover:after,.main-nav>a[aria-current]:after{transform:scaleX(1)}
-.hero{height:calc(100svh - 160px)}
+/* The hero grows with its content, and the bottom padding keeps the buttons clear of the "01 Kenya & East Africa" line. */
+.site-header~main .hero{display:grid;height:auto;max-height:none;min-height:clamp(560px,calc(100svh - 160px),780px)}
+.hero .hero-content{height:auto;padding-block:56px 132px}
 @media(min-width:1141px) and (max-width:1360px){.site-header .main-nav{gap:16px;font-size:14px}.site-header .nav-cta{padding:0 14px;gap:9px}.site-header .logo{--logo-h:94px}}
 @media(max-width:1140px){
 .site-header.site-header{height:104px}
@@ -28,7 +30,7 @@
 .main-nav>a:not(.button):after{display:none}
 .site-header .nav-cta{margin-top:18px;min-height:50px}
 }
-@media(max-width:760px){.top-bar nav{display:none}.top-bar-inner{min-height:32px;justify-content:center}.top-bar-line{font-size:14px}.hero{height:680px}}
+@media(max-width:760px){.top-bar nav{display:none}.top-bar-inner{min-height:32px;justify-content:center}.top-bar-line{font-size:14px}.site-header~main .hero{min-height:clamp(560px,calc(100svh - 136px),680px)}.hero .hero-content{padding-block:48px 118px}}
 @media(max-width:360px){.site-header .logo{--logo-h:80px}}
 @media(min-width:761px){.hero-note{bottom:112px}}
 @media(min-width:1141px){.main-nav>.phone-only{display:none}}
