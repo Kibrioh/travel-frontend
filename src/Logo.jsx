@@ -4,12 +4,18 @@ function Artwork({ name, width, height }) {
   return <picture><source srcSet={`/${name}.webp`} type="image/webp" /><img className={name} src={`/${name}.png`} width={width} height={height} alt="" /></picture>
 }
 
-// Horizontal version of the Infinity logo: the emblem and script lettering are cut from
-// "public/infinity safaris.jpeg", and the small line is real text so it stays sharp.
-// tone="light" puts it on a cream card for dark backgrounds.
+// Round badge with the infinity artwork and script lettering, both cut from
+// "public/infinity safaris.jpeg". The words beside it are real text so they stay sharp.
+// tone="light" switches the words to cream and gold for dark backgrounds.
 export default function Logo({ tone = 'dark' }) {
-  return <span className={`logo logo-${tone}`} role="img" aria-label="Infinity Tours and Travel Agency">
-    <Artwork name="infinity-emblem" width="480" height="270" />
-    <span className="logo-name"><Artwork name="infinity-wordmark" width="560" height="166" /><span className="logo-sub" aria-hidden="true">Tours and Travel Agency</span></span>
+  return <span className={`logo logo-${tone}`} role="img" aria-label="Infinity Tours and Travel Agency. More destinations, bigger dreams.">
+    <span className="logo-round">
+      <Artwork name="infinity-emblem" width="480" height="270" />
+      <Artwork name="infinity-wordmark" width="560" height="166" />
+    </span>
+    <span className="logo-words" aria-hidden="true">
+      <span className="logo-tagline">More Destinations<em>Bigger Dreams</em></span>
+      <span className="logo-sub">Tours and Travel Agency</span>
+    </span>
   </span>
 }

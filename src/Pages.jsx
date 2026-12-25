@@ -4,6 +4,8 @@ import './Pages.css'
 import { businessEmail, businessLocation, businessPhone, siteUrl, socialProfiles, SocialLinks, whatsappNumber } from './siteConfig.jsx'
 import TripEnquirySection from './TripEnquirySection.jsx'
 import SiteHeader from './SiteHeader.jsx'
+import ChatWidget from './ChatWidget.jsx'
+import TripPlanner from './TripPlanner.jsx'
 import { PartnersMarquee, SafariExperiences } from './HomeSections.jsx'
 import { AccommodationContent, ExperienceContent } from './ExtraPages.jsx'
 import { safariExperiences } from './siteContent.js'
@@ -38,7 +40,7 @@ const photo = (id, width = 1600) => `https://images.unsplash.com/${id}?auto=form
 function Footer() {
   return <footer className="site-footer"><PartnersMarquee /><div className="footer-main page-width">
     <div className="footer-brand"><p>Thoughtful travel planning, clear communication and memorable experiences across Kenya and East Africa.</p><a className="footer-mail" href="/enquire">Enquire about a trip <span className="arrow">↗</span></a><SocialLinks /></div>
-    <div className="footer-column"><span>EXPLORE</span><a href="/destinations">Destinations</a><a href="/tours">Safaris &amp; Tours</a><a href="/accommodation">Accommodation</a><a href="/travel-styles">Travel styles</a><a href="/travel-guide">Travel guide</a><a href="/faq">Frequently asked questions</a></div>
+    <div className="footer-column"><span>EXPLORE</span><a href="/destinations">Destinations</a><a href="/tours">Safaris &amp; Tours</a><a href="/accommodation">Accommodation</a><a href="/trip-planner">Trip cost planner</a><a href="/travel-styles">Travel styles</a><a href="/travel-guide">Travel guide</a><a href="/faq">Frequently asked questions</a></div>
     <div className="footer-column"><span>INFINITY</span><a href="/about">Our story</a><a href="/enquire">Plan a trip</a><a href="/contact">Contact</a><a href="/privacy">Privacy notice</a><a href="/booking-information">Booking information</a></div>
     <div className="footer-news"><span>PLAN WITH CONFIDENCE</span><p>Tell us your dates and interests. We will help you explore the options.</p><a className="button button-sand" href="/contact">Talk to our team <span className="arrow">→</span></a></div>
   </div><div className="footer-bottom page-width"><span>© {new Date().getFullYear()} Infinity Tours and Travel Agency</span><span>Explore beyond. Experience more.</span><div><a href="/privacy">Privacy</a><a href="/booking-information">Booking information</a></div></div></footer>
@@ -70,7 +72,7 @@ function PageShell({ eyebrow, title, intro, image, children, crumb = 'Explore' }
   return <><SiteHeader/><main>
     <section className="inner-hero" style={{ '--inner-image': `url("${photo(image)}")` }}><div className="page-width inner-hero-copy"><div className="breadcrumbs"><a href="/">Home</a><span>/</span><span>{crumb}</span></div><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{intro}</p></div></section>
     {children}
-  </main><Footer/><a className="floating-whatsapp" href="/enquire"><span>◉</span><b>Plan a trip</b></a></>
+  </main><Footer/><ChatWidget/></>
 }
 
 function LinkCard({ href, image, eyebrow, title, text, label = 'Explore' }) {
@@ -138,7 +140,7 @@ function EnquiryPage() {
       initialDestination={params.get('destination') || ''}
       initialTravelDate={params.get('travel_date') || ''}
       initialTravellers={params.get('travellers') || '2 travellers'}
-      initialNotes={tripStyle ? `Preferred trip style: ${tripStyle}` : ''}
+      initialNotes={(params.get('notes') || (tripStyle ? `Preferred trip style: ${tripStyle}` : '')).slice(0, 2000)}
     />
   </PageShell>
 }
@@ -164,7 +166,7 @@ function FAQPage() {
 
 function PrivacyPage() {
   return <PageShell eyebrow="PRIVACY INFORMATION" title="How website enquiries are handled." image={destinations[3].image} intro="This page summarizes the information the website collects when you submit a trip enquiry and why it is used.">
-    <section className="inner-content page-width policy-content"><div className="policy-review"><strong>Agency review required before launch</strong><p>The agency must confirm its legal business name, privacy contact, retention period and data-request process before this summary is treated as a final privacy notice.</p></div><article><h2>Information you provide</h2><p>The trip enquiry form asks for your name, email address, phone number, destination, travel date, number of travellers, date flexibility, trip notes and consent to be contacted. Do not submit payment card details or sensitive identity documents through this form.</p><h2>Why it is used</h2><p>The information is used to respond to your enquiry and discuss a possible itinerary and quotation. If email notifications are configured, the service also sends an enquiry receipt and a notification to the agency’s nominated inbox.</p><h2>Storage and access</h2><p>Enquiries are stored by the website service and can be accessed by authorized staff through the password-protected staff dashboard. The hosting and email providers used to operate the service may process information on the agency’s behalf.</p><h2>Retention and your requests</h2><p>The agency needs to publish its retention period and a process for access, correction or deletion requests. Until those details are confirmed, contact the agency using the contact page and identify the enquiry you are asking about.</p><h2>Contact</h2><p>{businessEmail ? <>For privacy questions, contact <a href={`mailto:${businessEmail}`}>{businessEmail}</a>.</> : <>Use the <a href="/contact">contact page</a> while the agency’s dedicated privacy contact is being configured.</>} This website does not process online card payments.</p><p className="editorial-note">This website summary is not a substitute for the agency’s reviewed privacy policy. The agency should check its actual data handling and publish a complete notice before launch.</p></article></section>
+    <section className="inner-content page-width policy-content"><div className="policy-review"><strong>Agency review required before launch</strong><p>The agency must confirm its legal business name, privacy contact, retention period and data-request process before this summary is treated as a final privacy notice.</p></div><article><h2>Information you provide</h2><p>The trip enquiry form asks for your name, email address, phone number, destination, travel date, number of travellers, date flexibility, trip notes and consent to be contacted. Do not submit payment card details or sensitive identity documents through this form.</p><h2>Why it is used</h2><p>The information is used to respond to your enquiry and discuss a possible itinerary and quotation. If email notifications are configured, the service also sends an enquiry receipt and a notification to the agency’s nominated inbox.</p><h2>Chat assistant</h2><p>The trip assistant is an AI service. Messages you type in the chat are sent to OpenAI, the company that provides the AI model, to produce a reply. OpenAI may keep them for up to 30 days to check for misuse. This website does not save the chat on its server; a copy stays in your browser tab until you close it. Do not share payment, passport or health details in the chat.</p><h2>Storage and access</h2><p>Enquiries are stored by the website service and can be accessed by authorized staff through the password-protected staff dashboard. The hosting and email providers used to operate the service may process information on the agency’s behalf.</p><h2>Retention and your requests</h2><p>The agency needs to publish its retention period and a process for access, correction or deletion requests. Until those details are confirmed, contact the agency using the contact page and identify the enquiry you are asking about.</p><h2>Contact</h2><p>{businessEmail ? <>For privacy questions, contact <a href={`mailto:${businessEmail}`}>{businessEmail}</a>.</> : <>Use the <a href="/contact">contact page</a> while the agency’s dedicated privacy contact is being configured.</>} This website does not process online card payments.</p><p className="editorial-note">This website summary is not a substitute for the agency’s reviewed privacy policy. The agency should check its actual data handling and publish a complete notice before launch.</p></article></section>
   </PageShell>
 }
 
@@ -191,6 +193,10 @@ function ExperiencePage({ experience }) {
   return <PageShell eyebrow={experience.tag} title={experience.name} crumb="Safaris & Tours" image={experience.image} intro={experience.intro}><ExperienceContent experience={experience} others={safariExperiences.filter((item) => item.slug !== experience.slug)} /></PageShell>
 }
 
+function TripPlannerPage() {
+  return <PageShell eyebrow="TRIP COST PLANNER" title="Mix, match and see the cost." crumb="Trip planner" image={destinations[1].image} intro="Combine places, comfort levels and experiences, and see an estimated cost as you go."><TripPlanner /></PageShell>
+}
+
 function NotFoundPage() {
   return <PageShell eyebrow="PAGE NOT FOUND" title="Let’s get you back on the journey." image={destinations[0].image} intro="We couldn’t find that page. Explore destinations or browse sample journeys instead."><section className="inner-content page-width not-found-actions"><a className="button button-dark" href="/destinations">Explore destinations</a><a className="button button-sand" href="/tours">Browse sample tours</a></section></PageShell>
 }
@@ -199,6 +205,7 @@ export default function Pages() {
   const parts = window.location.pathname.split('/').filter(Boolean)
   if (parts[0] === 'destinations') return <DestinationsPage destination={destinations.find((item) => item.slug === parts[1])}/>
   if (parts[0] === 'tours') return <ToursPage tour={tours.find((item) => item.slug === parts[1])}/>
+  if (parts[0] === 'trip-planner' && parts.length === 1) return <TripPlannerPage/>
   if (parts[0] === 'accommodation' && parts.length === 1) return <AccommodationPage/>
   if (parts[0] === 'safaris' && parts.length === 2) {
     const experience = safariExperiences.find((item) => item.slug === parts[1])
