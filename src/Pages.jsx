@@ -38,7 +38,7 @@ const styles = [
 const photo = (id, width = 1600) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`
 
 function Footer() {
-  return <footer className="site-footer"><PartnersMarquee /><div className="footer-main page-width">
+  return <footer className="site-footer"><div className="footer-main page-width">
     <div className="footer-brand"><p>Thoughtful travel planning, clear communication and memorable experiences across Kenya and East Africa.</p><a className="footer-mail" href="/enquire">Enquire about a trip <span className="arrow">↗</span></a><SocialLinks /></div>
     <div className="footer-column"><span>EXPLORE</span><a href="/destinations">Destinations</a><a href="/tours">Safaris &amp; Tours</a><a href="/accommodation">Accommodation</a><a href="/trip-planner">Trip cost planner</a><a href="/travel-styles">Travel styles</a><a href="/travel-guide">Travel guide</a><a href="/faq">Frequently asked questions</a></div>
     <div className="footer-column"><span>INFINITY</span><a href="/about">Our story</a><a href="/enquire">Plan a trip</a><a href="/contact">Contact</a><a href="/privacy">Privacy notice</a><a href="/booking-information">Booking information</a></div>
@@ -72,7 +72,7 @@ function PageShell({ eyebrow, title, intro, image, children, crumb = 'Explore' }
   return <><SiteHeader/><main>
     <section className="inner-hero" style={{ '--inner-image': `url("${photo(image)}")` }}><div className="page-width inner-hero-copy"><div className="breadcrumbs"><a href="/">Home</a><span>/</span><span>{crumb}</span></div><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{intro}</p></div></section>
     {children}
-  </main><Footer/><ChatWidget/></>
+  </main><PartnersMarquee /><Footer/><ChatWidget/></>
 }
 
 function LinkCard({ href, image, eyebrow, title, text, label = 'Explore' }) {
