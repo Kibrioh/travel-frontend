@@ -11,7 +11,7 @@ function Bars({ rows, onSelect }) {
   })}</ul>
 }
 
-export default function AdminOverview({ onOpen, onList, onError }) {
+export default function AdminOverview({ onOpen, onList, onReviews, onError }) {
   const [summary, setSummary] = useState(null)
   const [error, setError] = useState('')
 
@@ -33,6 +33,7 @@ export default function AdminOverview({ onOpen, onList, onError }) {
   return <>
     <div className="admin-heading"><div><h1>Overview</h1><p>What needs a reply, and how enquiries are moving.</p></div></div>
     {error && <p className="admin-error" role="alert">{error}</p>}
+    {summary.reviews_pending > 0 && <button type="button" className="dash-reviews" onClick={onReviews}>{summary.reviews_pending} {summary.reviews_pending === 1 ? 'review is' : 'reviews are'} waiting for your approval →</button>}
     <div className="dash-tiles">
       <button type="button" className={summary.waiting ? 'is-urgent' : ''} onClick={() => onList('New')}><span>Waiting for a reply</span><strong>{summary.waiting}</strong><small>{summary.waiting ? 'Open new enquiries' : 'All caught up'}</small></button>
       <button type="button" className={summary.due ? 'is-urgent' : ''} onClick={() => onList('Follow-ups due')}><span>Follow-ups due</span><strong>{summary.due}</strong><small>{summary.due ? 'Open follow-ups' : 'None due today'}</small></button>

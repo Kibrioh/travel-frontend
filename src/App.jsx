@@ -4,7 +4,8 @@ import { siteUrl, socialProfiles, SocialLinks, whatsappNumber } from './siteConf
 import { WhatsAppIcon } from './SocialIcons.jsx'
 import SiteHeader from './SiteHeader.jsx'
 import ChatWidget from './ChatWidget.jsx'
-import { ClientReviews, GoogleRating, PartnersMarquee, SafariExperiences } from './HomeSections.jsx'
+import ClientReviews from './ClientReviews.jsx'
+import { GoogleRating, PartnersMarquee, SafariExperiences } from './HomeSections.jsx'
 
 const destinations = [
   { name: 'Maasai Mara', country: 'KENYA · WILDLIFE', text: 'Golden grasslands, big skies and unforgettable game drives.', image: 'photo-1516026672322-bc52d61a55d5', position: 'center' },

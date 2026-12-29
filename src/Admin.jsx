@@ -6,9 +6,10 @@ import Logo from './Logo.jsx'
 import AdminEnquiries from './AdminEnquiries.jsx'
 import AdminOverview from './AdminOverview.jsx'
 import AdminPrices from './AdminPrices.jsx'
+import AdminReviews from './AdminReviews.jsx'
 import { getJson, readJson, sessionEndedMessage } from './adminApi.js'
 
-const views = [['overview', 'Overview'], ['enquiries', 'Enquiries'], ['prices', 'Prices']]
+const views = [['overview', 'Overview'], ['enquiries', 'Enquiries'], ['reviews', 'Reviews'], ['prices', 'Prices']]
 
 // The address keeps the open view, for example /admin#enquiries/12, so a refresh or the back button returns to it.
 function readPlace() {
@@ -196,8 +197,9 @@ export default function Admin() {
       <nav className="admin-views" aria-label="Dashboard">{views.map(([key, label]) => <button type="button" key={key} aria-pressed={place.view === key} onClick={() => go(key)}>{label}</button>)}</nav>
       {error && <p className="admin-error" role="alert">{error}</p>}
       {place.view === 'prices' ? <AdminPrices csrf={csrf} />
+        : place.view === 'reviews' ? <AdminReviews csrf={csrf} onOpenEnquiry={(id) => go('enquiries', id)} onError={handleError} />
         : place.view === 'enquiries' ? <AdminEnquiries key={place.filter} csrf={csrf} initialFilter={place.filter} selectedId={place.id} onSelect={(id) => go('enquiries', id, place.filter)} onError={handleError} />
-          : <AdminOverview onOpen={(id) => go('enquiries', id)} onList={(filter) => go('enquiries', null, filter)} onError={handleError} />}
+          : <AdminOverview onOpen={(id) => go('enquiries', id)} onList={(filter) => go('enquiries', null, filter)} onReviews={() => go('reviews')} onError={handleError} />}
     </section>}
   </main>
 }

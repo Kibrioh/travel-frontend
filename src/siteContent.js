@@ -1,4 +1,4 @@
-// Content for the safari experiences, Google rating, client reviews and partner strip.
+// Content for the safari experiences, Google rating and partner strip.
 
 // ---------------------------------------------------------------------------
 // GOOGLE RATING: copy the real figures from your Google Business Profile.
@@ -7,23 +7,6 @@
 // and `npm run dev` shows a marked preview.
 // ---------------------------------------------------------------------------
 export const googleRating = { rating: null, count: null, url: '' }
-
-// ---------------------------------------------------------------------------
-// CLIENT REVIEWS: add real reviews only, with the client's permission.
-// Example: { name: 'First name', country: 'United Kingdom', code: 'UK', trip: 'Maasai Mara', rating: 5, text: '...', source: 'Google' }
-// While this list is empty the live site hides the section and `npm run dev`
-// shows marked placeholders.
-// ---------------------------------------------------------------------------
-export const clientReviews = []
-
-export const reviewPlaceholders = [
-  { code: 'UK', country: 'United Kingdom' },
-  { code: 'US', country: 'United States' },
-  { code: 'PH', country: 'Philippines' },
-  { code: 'DE', country: 'Germany' },
-  { code: 'AU', country: 'Australia' },
-  { code: 'KE', country: 'Kenya' },
-]
 
 // Add `href` with your own profile or listing to make a partner clickable.
 // Add `logo` to show an image in place of the icon and text. Logos sit on a white background.

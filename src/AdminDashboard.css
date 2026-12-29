@@ -89,3 +89,9 @@
 .enquiry-history .is-update p{color:#60746d}
 @media(max-width:960px){.dash-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-columns{grid-template-columns:minmax(0,1fr)}.inbox{grid-template-columns:minmax(0,1fr)}.inbox:not(.has-selection) .inbox-detail,.inbox.has-selection .inbox-list{display:none}.enquiry-back{display:block}.admin-dashboard:has(.inbox.has-selection) :is(.admin-heading,.inbox-tools){display:none}}
 @media(max-width:600px){.dash-tiles{gap:10px}.dash-tiles button{padding:14px}.dash-tiles strong{font-size:30px}.dash-panel,.enquiry{padding:17px}.dash-weeks{gap:5px}.dash-weeks small{font-size:12.5px}.enquiry-progress{grid-template-columns:minmax(0,1fr)}}
+.dash-reviews{display:block;width:100%;margin-bottom:14px;padding:14px 20px;border:1px solid #e3c48a;border-radius:8px;background:#fff6e6;color:#7a4b0c;font:600 16px 'DM Sans',sans-serif;text-align:left;cursor:pointer}
+.review-filters{margin-bottom:18px}
+.review-queue{display:grid;gap:14px;margin-top:14px}
+.review-score{white-space:nowrap;font-size:16px}
+.review-body{margin:14px 0;font-size:17px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-queue .password-resend{padding:4px 0}
