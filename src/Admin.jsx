@@ -1,18 +1,19 @@
 import { useCallback, useEffect, useState } from 'react'
 import './Admin.css'
+import './AdminDashboard.css'
 import { apiFetch } from './api.js'
 import Logo from './Logo.jsx'
+import AdminEnquiries from './AdminEnquiries.jsx'
+import AdminOverview from './AdminOverview.jsx'
 import AdminPrices from './AdminPrices.jsx'
+import { getJson, readJson, sessionEndedMessage } from './adminApi.js'
 
-const statusList = ['New', 'Contacted', 'Quotation Sent', 'Confirmed', 'Completed', 'Closed']
+const views = [['overview', 'Overview'], ['enquiries', 'Enquiries'], ['prices', 'Prices']]
 
-async function readJson(response) {
-  const isJson = (response.headers.get('content-type') || '').includes('application/json')
-  const body = isJson ? await response.json().catch(() => ({})) : {}
-  if (!response.ok) throw new Error(body.error || 'The request could not be completed.')
-  // A non-JSON success usually means the request hit the static site instead of the API.
-  if (!isJson) throw new Error('The admin service could not be reached. Check that VITE_API_BASE_URL points to the API and rebuild the site.')
-  return body
+// The address keeps the open view, for example /admin#enquiries/12, so a refresh or the back button returns to it.
+function readPlace() {
+  const [view, id] = window.location.hash.slice(1).split('/')
+  return { view: views.some(([key]) => key === view) ? view : 'overview', id: Number(id) || null, filter: 'All enquiries' }
 }
 
 export default function Admin() {
@@ -37,34 +38,24 @@ export default function Admin() {
   const [loginCodeRequired, setLoginCodeRequired] = useState(true)
   const [busy, setBusy] = useState(true)
   const [error, setError] = useState('')
-  const [leads, setLeads] = useState([])
-  const [drafts, setDrafts] = useState({})
-  const [filter, setFilter] = useState('All enquiries')
-  const [total, setTotal] = useState(0)
-  const [page, setPage] = useState(1)
-  const [saving, setSaving] = useState(null)
-  const [view, setView] = useState('enquiries')
+  const [place, setPlace] = useState(readPlace)
 
-  const fetchLeads = useCallback(async (nextPage = 1, selectedFilter = 'All enquiries', append = false) => {
-    setBusy(true)
-    setError('')
-    try {
-      const params = new URLSearchParams({ page: String(nextPage) })
-      if (selectedFilter !== 'All enquiries') params.set('status', selectedFilter)
-      const response = await apiFetch(`/api/admin/inquiries?${params}`)
-      const result = await readJson(response)
-      setLeads((current) => append ? [...current, ...result.inquiries] : result.inquiries)
-      setTotal(result.total)
-      setPage(result.page)
-      setDrafts((current) => {
-        const updated = { ...current }
-        for (const lead of result.inquiries) updated[lead.id] = { status: lead.status, assigned_to: lead.assigned_to || '' }
-        return updated
-      })
-    } catch (requestError) {
-      setError(requestError.message)
-      if (requestError.message === 'Sign in to continue.') setAuthenticated(false)
-    } finally { setBusy(false) }
+  const go = useCallback((view, id = null, filter = 'All enquiries') => {
+    window.history.pushState(null, '', `#${view}${id ? `/${id}` : ''}`)
+    setPlace({ view, id, filter })
+    window.scrollTo(0, 0)
+  }, [])
+
+  const handleError = useCallback((requestError) => {
+    if (requestError.message !== sessionEndedMessage) return
+    setAuthenticated(false)
+    setError('Your session has ended. Sign in again to continue.')
+  }, [])
+
+  useEffect(() => {
+    const restore = () => setPlace((current) => ({ ...readPlace(), filter: current.filter }))
+    window.addEventListener('popstate', restore)
+    return () => window.removeEventListener('popstate', restore)
   }, [])
 
   useEffect(() => {
@@ -76,15 +67,20 @@ export default function Admin() {
         setConfigured(result.configured !== false)
         setLoginCodeRequired(result.login_code_required !== false)
         setAuthenticated(result.authenticated)
-        if (result.authenticated) {
-          setCsrf(result.csrf_token || '')
-          void fetchLeads(1, 'All enquiries')
-        }
+        if (result.authenticated) setCsrf(result.csrf_token || '')
       })
       .catch((requestError) => { if (mounted) setError(requestError.message) })
       .finally(() => { if (mounted) setBusy(false) })
     return () => { mounted = false }
-  }, [fetchLeads])
+  }, [])
+
+  // Some browsers block the sign-in cookie when the API is on another domain, so check that it was kept.
+  async function openDashboard() {
+    const current = await getJson('/api/admin/session')
+    if (!current.authenticated) throw new Error('Your details were accepted, but you were not kept signed in. Allow cookies for this site or try another browser. If it continues, check SECRET_KEY and COOKIE_SECURE on the API service.')
+    setCsrf(current.csrf_token)
+    setAuthenticated(true)
+  }
 
   async function signIn(event) {
     event.preventDefault()
@@ -100,9 +96,7 @@ export default function Admin() {
         const result = await readJson(response)
         setPassword('')
         if (result.authenticated) {
-          setCsrf(result.csrf_token)
-          setAuthenticated(true)
-          await fetchLeads(1, 'All enquiries')
+          await openDashboard()
           return
         }
         setLoginCodeSent(true)
@@ -113,13 +107,11 @@ export default function Admin() {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ username, code: otp }),
         })
-        const result = await readJson(response)
-        setCsrf(result.csrf_token)
-        setAuthenticated(true)
+        await readJson(response)
         setOtp('')
         setLoginCodeSent(false)
         setLoginMessage('')
-        await fetchLeads(1, 'All enquiries')
+        await openDashboard()
       }
     } catch (requestError) { setError(requestError.message) }
     finally { setBusy(false) }
@@ -128,41 +120,11 @@ export default function Admin() {
   async function signOut() {
     setBusy(true)
     try {
-      await apiFetch('/api/admin/logout', { method: 'POST', headers: { 'X-CSRF-Token': csrf } })
+      await readJson(await apiFetch('/api/admin/logout', { method: 'POST', headers: { 'X-CSRF-Token': csrf } }))
       setAuthenticated(false)
       setCsrf('')
-      setLeads([])
     } catch { setError('Could not close the staff session. Please refresh the page.') }
     finally { setBusy(false) }
-  }
-
-  async function saveLead(lead) {
-    setSaving(lead.id)
-    setError('')
-    try {
-      const response = await apiFetch(`/api/admin/inquiries/${lead.id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
-        body: JSON.stringify(drafts[lead.id] || { status: lead.status, assigned_to: lead.assigned_to || '' }),
-      })
-      await readJson(response)
-      await fetchLeads(page, filter)
-    } catch (requestError) { setError(requestError.message) }
-    finally { setSaving(null) }
-  }
-
-  async function downloadCsv() {
-    setError('')
-    try {
-      const response = await apiFetch('/api/admin/inquiries.csv')
-      if (!response.ok) throw new Error('CSV export could not be downloaded.')
-      const url = URL.createObjectURL(await response.blob())
-      const anchor = document.createElement('a')
-      anchor.href = url
-      anchor.download = 'infinity-inquiries.csv'
-      anchor.click()
-      URL.revokeObjectURL(url)
-    } catch (requestError) { setError(requestError.message) }
   }
 
   async function requestPasswordCode(event) {
@@ -210,15 +172,10 @@ export default function Admin() {
     finally { setPasswordBusy(false) }
   }
 
-  const setDraft = (leadId, key, value) => setDrafts((current) => ({
-    ...current,
-    [leadId]: { ...(current[leadId] || {}), [key]: value },
-  }))
-
   return <main className="admin-shell">
     <header className="admin-topbar"><a className="admin-brand" href="/" aria-label="Infinity Tours and Travel Agency home"><Logo tone="light" /></a>{isAuthenticated && <div className="admin-account-actions"><button className="admin-logout" onClick={() => { setPasswordPanelOpen((open) => !open); setPasswordCodeSent(false); setPasswordError(''); setPasswordMessage('') }} aria-expanded={passwordPanelOpen}>Change password</button><button className="admin-logout" onClick={signOut} disabled={busy}>Sign out</button></div>}</header>
     {!isAuthenticated ? <section className="admin-login">
-      <span className="admin-eyebrow">STAFF ACCESS</span><h1>Lead dashboard</h1>
+      <span className="admin-eyebrow">STAFF ACCESS</span><h1>Staff dashboard</h1>
       {!configured ? <div className="admin-alert" role="alert">Staff access hasn’t been configured on the server. Set INFINITY_ADMIN_USERNAME, INFINITY_ADMIN_EMAIL and INFINITY_ADMIN_INITIAL_PASSWORD in the API’s environment settings.</div> : <>
         <p>{loginCodeSent ? `Enter the six-digit code sent to ${loginEmail}.` : loginCodeRequired ? 'Enter your admin email and password. We’ll email you a one-time sign-in code.' : 'Enter your admin email and password.'}</p>
         <form onSubmit={signIn}>
@@ -236,20 +193,11 @@ export default function Admin() {
         {!passwordCodeSent ? <form onSubmit={requestPasswordCode}><p>Confirm your current password. We’ll email a one-time code to your admin email address.</p><label>Current password<input type="password" autoComplete="current-password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} required/></label><button className="admin-primary" disabled={passwordBusy}>{passwordBusy ? 'Sending code…' : 'Send email code'}</button></form> : <form onSubmit={changePassword}><p>Enter the six-digit code from your email and choose a new password.</p><label>Email verification code<input inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength="6" value={passwordCode} onChange={(event) => setPasswordCode(event.target.value)} required/></label><label>New password<input type="password" autoComplete="new-password" minLength="12" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} required/><small>Use at least 12 characters, including a letter and a number.</small></label><label>Confirm new password<input type="password" autoComplete="new-password" minLength="12" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required/></label><div className="password-change-actions"><button className="admin-primary" disabled={passwordBusy}>{passwordBusy ? 'Changing password…' : 'Change password'}</button><button className="password-resend" type="button" disabled={passwordBusy} onClick={() => { setPasswordCodeSent(false); setPasswordCode(''); setPasswordError(''); setPasswordMessage('') }}>Send another code</button></div></form>}
         {passwordMessage && <p className="password-message" role="status">{passwordMessage}</p>}{passwordError && <p className="admin-error" role="alert">{passwordError}</p>}
       </section>}
-      <div className="admin-views"><button type="button" aria-pressed={view === 'enquiries'} onClick={() => setView('enquiries')}>Enquiries</button><button type="button" aria-pressed={view === 'prices'} onClick={() => setView('prices')}>Prices</button></div>
-      {view === 'prices' ? <AdminPrices csrf={csrf} /> : <>
-      <div className="admin-heading"><div><span className="admin-eyebrow">INQUIRY MANAGEMENT</span><h1>Travel enquiries</h1><p>Review incoming trip requests, assign a team member and track each follow-up.</p></div><button className="admin-export" onClick={downloadCsv}>Export CSV ↓</button></div>
-      <div className="admin-toolbar"><div className="admin-filters" aria-label="Filter enquiries">{['All enquiries', ...statusList].map((status) => <button key={status} className={filter === status ? 'active' : ''} onClick={() => { setFilter(status); void fetchLeads(1, status) }}>{status}</button>)}</div><span>{total} {total === 1 ? 'enquiry' : 'enquiries'}</span></div>
+      <nav className="admin-views" aria-label="Dashboard">{views.map(([key, label]) => <button type="button" key={key} aria-pressed={place.view === key} onClick={() => go(key)}>{label}</button>)}</nav>
       {error && <p className="admin-error" role="alert">{error}</p>}
-      {busy && leads.length === 0 ? <div className="admin-empty">Loading enquiries…</div> : leads.length === 0 ? <div className="admin-empty">No enquiries in this view yet.</div> : <div className="lead-list">{leads.map((lead) => <article className="lead-card" key={lead.id}>
-        <div className="lead-card-head"><div><span className="lead-id">ENQUIRY #{lead.id} · {new Date(lead.created_at).toLocaleString()}</span><h2>{lead.name}</h2></div><span className={`lead-status status-${(lead.status || 'New').toLowerCase().replaceAll(' ', '-')}`}>{lead.status}</span></div>
-        <div className="lead-facts"><a href={`mailto:${encodeURIComponent(lead.email)}`}>{lead.email}</a><a href={`tel:${lead.phone.replace(/[^+\d]/g, '')}`}>{lead.phone}</a><span>{lead.destination}</span><span>{lead.travel_date || 'Flexible dates'} · {lead.travellers || 'Traveller count not set'}</span></div>
-        {lead.notes && <p className="lead-notes">{lead.notes}</p>}
-        <div className="lead-edit"><label>Status<select value={drafts[lead.id]?.status || lead.status} onChange={(event) => setDraft(lead.id, 'status', event.target.value)}>{statusList.map((status) => <option key={status}>{status}</option>)}</select></label><label>Assigned to<input maxLength="120" placeholder="Team member" value={drafts[lead.id]?.assigned_to ?? lead.assigned_to ?? ''} onChange={(event) => setDraft(lead.id, 'assigned_to', event.target.value)} /></label><button onClick={() => saveLead(lead)} disabled={saving === lead.id}>{saving === lead.id ? 'Saving…' : 'Save changes'}</button></div>
-      </article>)}</div>}
-      {leads.length < total && <button className="admin-load-more" disabled={busy} onClick={() => void fetchLeads(page + 1, filter, true)}>Load more enquiries</button>}
-      <p className="admin-privacy">Enquiries contain personal contact details. Export only when needed and store exports securely.</p>
-      </>}
+      {place.view === 'prices' ? <AdminPrices csrf={csrf} />
+        : place.view === 'enquiries' ? <AdminEnquiries key={place.filter} csrf={csrf} initialFilter={place.filter} selectedId={place.id} onSelect={(id) => go('enquiries', id, place.filter)} onError={handleError} />
+          : <AdminOverview onOpen={(id) => go('enquiries', id)} onList={(filter) => go('enquiries', null, filter)} onError={handleError} />}
     </section>}
   </main>
 }
