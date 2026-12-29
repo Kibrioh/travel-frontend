@@ -26,6 +26,15 @@
 .review-card figcaption strong,.review-card figcaption small{display:block}
 .review-card blockquote{white-space:pre-line;overflow-wrap:anywhere}
 .review-card figcaption>span:last-child{min-width:0;overflow-wrap:anywhere}
+.review-card{position:relative;border-top:3px solid var(--gold);transition:box-shadow .25s ease}
+.review-card:hover{box-shadow:0 14px 34px rgba(30,45,35,.1)}
+.review-card::before{content:"\201C";position:absolute;top:12px;right:22px;font:500 84px/1 var(--serif);color:var(--gold);opacity:.22;pointer-events:none}
+.review-card blockquote.is-preview{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5}
+.review-grid:has(.review-toggle[aria-expanded="true"]){align-items:start}
+.review-toggle{display:inline-flex;align-items:center;gap:9px;margin:-12px 0 22px;padding:6px 0;border:0;background:none;color:var(--forest);font-size:15px;font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:6px;cursor:pointer}
+.review-chevron{width:7px;height:7px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s ease}
+.review-toggle[aria-expanded="true"] .review-chevron{margin-top:3px;transform:rotate(225deg)}
+@media(prefers-reduced-motion:reduce){.review-card,.review-chevron{transition:none}}
 .review-average{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px}
 .review-average strong{color:var(--forest)}
 .review-note{margin:0;color:var(--muted)}

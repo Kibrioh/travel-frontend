@@ -53,6 +53,29 @@ function ReviewForm({ onClose }) {
   </form>
 }
 
+function ReviewCard({ review }) {
+  const [open, setOpen] = useState(false)
+  const [long, setLong] = useState(false)
+  const text = useRef(null)
+  const textId = `review-text-${review.id}`
+
+  // Only offer "Read more" when the preview really cuts the review short at this width.
+  useEffect(() => {
+    if (open) return undefined
+    const element = text.current
+    const observer = new ResizeObserver(() => setLong(element.scrollHeight > element.clientHeight + 2))
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [open])
+
+  return <figure className="review-card">
+    <Stars value={review.rating} />
+    <blockquote id={textId} ref={text} className={open ? '' : 'is-preview'}>{review.body}</blockquote>
+    {long && <button type="button" className="review-toggle" aria-expanded={open} aria-controls={textId} onClick={() => setOpen(!open)}>{open ? 'Read less' : 'Read more'}<span className="review-hidden"> of the review by {review.name}</span><span className="review-chevron" aria-hidden="true" /></button>}
+    <figcaption><span className="review-country" aria-hidden="true">{initials(review.name)}</span><span><strong>{review.name}</strong><small>{[review.country, review.trip, monthOf(review.created_at)].filter(Boolean).join(' · ')}</small></span></figcaption>
+  </figure>
+}
+
 export default function ClientReviews() {
   const [data, setData] = useState(null)
   const [failed, setFailed] = useState(false)
@@ -91,11 +114,7 @@ export default function ClientReviews() {
     {!data && !failed && <p className="review-note" role="status">Loading reviews…</p>}
     {failed && <p className="review-note" role="status">Reviews could not be loaded just now. Please try again later.</p>}
     {data?.total === 0 && <p className="review-note">No reviews yet. If you have travelled with us, we would love to hear how it went.</p>}
-    {data?.reviews.length > 0 && <div className="review-grid">{data.reviews.map((review) => <figure className="review-card" key={review.id}>
-      <Stars value={review.rating} />
-      <blockquote>{review.body}</blockquote>
-      <figcaption><span className="review-country" aria-hidden="true">{initials(review.name)}</span><span><strong>{review.name}</strong><small>{[review.country, review.trip, monthOf(review.created_at)].filter(Boolean).join(' · ')}</small></span></figcaption>
-    </figure>)}</div>}
+    {data?.reviews.length > 0 && <div className="review-grid">{data.reviews.map((review) => <ReviewCard key={review.id} review={review} />)}</div>}
     {data && data.reviews.length < data.total && <button type="button" className="review-more" disabled={busy} onClick={showMore}>{busy ? 'Loading…' : 'Show more reviews'}</button>}
   </div></section>
 }
