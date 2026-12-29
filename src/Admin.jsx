@@ -34,6 +34,7 @@ export default function Admin() {
   const [csrf, setCsrf] = useState('')
   const [isAuthenticated, setAuthenticated] = useState(false)
   const [configured, setConfigured] = useState(true)
+  const [loginCodeRequired, setLoginCodeRequired] = useState(true)
   const [busy, setBusy] = useState(true)
   const [error, setError] = useState('')
   const [leads, setLeads] = useState([])
@@ -73,6 +74,7 @@ export default function Admin() {
       .then((result) => {
         if (!mounted) return
         setConfigured(result.configured !== false)
+        setLoginCodeRequired(result.login_code_required !== false)
         setAuthenticated(result.authenticated)
         if (result.authenticated) {
           setCsrf(result.csrf_token || '')
@@ -96,10 +98,16 @@ export default function Admin() {
           body: JSON.stringify({ username, password }),
         })
         const result = await readJson(response)
+        setPassword('')
+        if (result.authenticated) {
+          setCsrf(result.csrf_token)
+          setAuthenticated(true)
+          await fetchLeads(1, 'All enquiries')
+          return
+        }
         setLoginCodeSent(true)
         setLoginEmail(result.email)
         setLoginMessage(`A sign-in code was sent to ${result.email}. It expires in 10 minutes.`)
-        setPassword('')
       } else {
         const response = await apiFetch('/api/admin/login/verify', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -212,11 +220,11 @@ export default function Admin() {
     {!isAuthenticated ? <section className="admin-login">
       <span className="admin-eyebrow">STAFF ACCESS</span><h1>Lead dashboard</h1>
       {!configured ? <div className="admin-alert" role="alert">Staff access hasn’t been configured on the server. Set INFINITY_ADMIN_USERNAME, INFINITY_ADMIN_EMAIL and INFINITY_ADMIN_INITIAL_PASSWORD in the API’s environment settings.</div> : <>
-        <p>{loginCodeSent ? `Enter the six-digit code sent to ${loginEmail}.` : 'Enter your admin email and password. We’ll email you a one-time sign-in code.'}</p>
+        <p>{loginCodeSent ? `Enter the six-digit code sent to ${loginEmail}.` : loginCodeRequired ? 'Enter your admin email and password. We’ll email you a one-time sign-in code.' : 'Enter your admin email and password.'}</p>
         <form onSubmit={signIn}>
           <label>Admin email<input name="username" type="email" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} required readOnly={loginCodeSent} /></label>
           {!loginCodeSent ? <label>Password<input name="password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required /></label> : <label>Email verification code<input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength="6" value={otp} onChange={(event) => setOtp(event.target.value)} required /></label>}
-          <button className="admin-primary" disabled={busy}>{busy ? (loginCodeSent ? 'Verifying…' : 'Sending code…') : loginCodeSent ? 'Verify and sign in' : 'Email me a sign-in code'}</button>
+          <button className="admin-primary" disabled={busy}>{busy ? (loginCodeSent ? 'Verifying…' : loginCodeRequired ? 'Sending code…' : 'Signing in…') : loginCodeSent ? 'Verify and sign in' : loginCodeRequired ? 'Email me a sign-in code' : 'Sign in'}</button>
           {loginCodeSent && <button type="button" className="password-resend" onClick={() => { setLoginCodeSent(false); setOtp(''); setLoginMessage(''); setError('') }}>Back to password</button>}
         </form>
       </>}

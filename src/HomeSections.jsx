@@ -15,7 +15,6 @@ function GoogleMark() {
 
 const partnerIcons = {
   tripadvisor: <><circle cx="7" cy="13" r="4.2" /><circle cx="17" cy="13" r="4.2" /><circle cx="7" cy="13" r="1.2" /><circle cx="17" cy="13" r="1.2" /><path d="M3 8.5h3.2C9.6 6.4 14.4 6.4 17.8 8.5H21" /></>,
-  tra: <><path d="M12 3l7.5 2.8v5.6c0 4.5-3.1 7.9-7.5 9.6-4.4-1.7-7.5-5.1-7.5-9.6V5.8z" /><path d="M8.5 12l2.4 2.5 4.6-5" /></>,
   safaribookings: <><path d="M12 20v-8M12 14l-4-4M12 13l4-4M7 20h10" /><path d="M3 9.5C5 5.5 9 4 12 4s7 1.5 9 5.5z" /></>,
 }
 
@@ -78,7 +77,9 @@ export function ClientReviews() {
 }
 
 function Partner({ partner, hidden }) {
-  const content = <>{partner.id === 'google' ? <GoogleMark /> : <svg className="partner-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{partnerIcons[partner.id]}</svg>}<span><strong>{partner.name}</strong><small>{partner.note}</small></span></>
+  const content = partner.logo
+    ? <img className="partner-logo" src={partner.logo.src} width={partner.logo.width} height={partner.logo.height} alt={`${partner.note} (${partner.name})`} />
+    : <>{partner.id === 'google' ? <GoogleMark /> : <svg className="partner-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{partnerIcons[partner.id]}</svg>}<span><strong>{partner.name}</strong><small>{partner.note}</small></span></>
   return <li aria-hidden={hidden || undefined}>{partner.href
     ? <a className="partner" href={partner.href} target="_blank" rel="noreferrer" tabIndex={hidden ? -1 : undefined}>{content}</a>
     : <span className="partner">{content}</span>}</li>
