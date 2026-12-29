@@ -20,6 +20,10 @@ export const replyTemplates = [
     key: 'follow-up', label: 'Follow up', subject: 'Following up on your trip enquiry',
     body: (lead) => message(lead, `We are following up on your enquiry about ${lead.destination}. Are you still planning this trip?`, 'We are happy to answer questions or adjust the plan.'),
   },
+  {
+    key: 'review', label: 'Ask for a review', subject: 'How was your trip?',
+    body: (lead) => message(lead, `Thank you for travelling with us. We hope you enjoyed ${lead.destination}.`, `If you have a few minutes, we would be grateful for an honest review: ${window.location.origin}/#write-review`),
+  },
   { key: 'blank', label: 'Blank message', subject: 'Your trip enquiry', body: (lead) => message(lead, '') },
 ]
 

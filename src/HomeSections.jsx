@@ -1,5 +1,5 @@
 import './HomeSections.css'
-import { clientReviews, googleRating, partners, reviewPlaceholders, safariExperiences } from './siteContent.js'
+import { googleRating, partners, safariExperiences } from './siteContent.js'
 
 const photoUrl = (id, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`
 const showPreviews = import.meta.env.DEV
@@ -17,7 +17,7 @@ const partnerIcons = {
   safaribookings: <><path d="M12 20v-8M12 14l-4-4M12 13l4-4M7 20h10" /><path d="M3 9.5C5 5.5 9 4 12 4s7 1.5 9 5.5z" /></>,
 }
 
-function Stars({ value }) {
+export function Stars({ value }) {
   const percent = Math.max(0, Math.min(5, value || 0)) * 20
   return <span className="stars" role="img" aria-label={value ? `${value} out of 5 stars` : 'No rating added yet'}>
     <span aria-hidden="true">★★★★★</span><span className="stars-fill" aria-hidden="true" style={{ width: `${percent}%` }}>★★★★★</span>
@@ -54,25 +54,6 @@ export function GoogleRating() {
     </div>
     {!ready && <PreviewNote>Add your real Google rating, review count and link in src/siteContent.js. The live site hides this section until then.</PreviewNote>}
   </section>
-}
-
-export function ClientReviews() {
-  const ready = clientReviews.length > 0
-  if (!ready && !showPreviews) return null
-  const reviews = ready ? clientReviews : reviewPlaceholders
-
-  return <section className="reviews-section section-pad" aria-labelledby="reviews-title"><div className="page-width">
-    <div className="section-intro">
-      <div><span className="eyebrow">FROM OUR PAST CLIENTS</span><h2 id="reviews-title">Stories they took home.</h2></div>
-      <div className="section-intro-side"><p>Travellers from around the world, in their own words.</p></div>
-    </div>
-    {!ready && <PreviewNote>Add real client reviews in src/siteContent.js to replace these placeholders. The live site hides this section until then.</PreviewNote>}
-    <div className="review-grid">{reviews.map((review, index) => <figure className={ready ? 'review-card' : 'review-card is-placeholder'} key={`${review.code}-${index}`}>
-      <Stars value={ready ? review.rating : 0} />
-      <blockquote>{ready ? review.text : `A review from a client in the ${review.country} goes here.`.replace(/the (Germany|Australia|Kenya)/, '$1')}</blockquote>
-      <figcaption><span className="review-country" aria-hidden="true">{review.code}</span><span><strong>{ready ? review.name : 'Client name'}</strong><small>{[review.country, review.trip, review.source && `via ${review.source}`].filter(Boolean).join(' · ')}</small></span></figcaption>
-    </figure>)}</div>
-  </div></section>
 }
 
 function Partner({ partner, hidden }) {
