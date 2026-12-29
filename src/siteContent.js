@@ -28,8 +28,8 @@ export const reviewPlaceholders = [
 // Add `href` with your own profile or listing to make a partner clickable.
 // Add `logo` to show an image in place of the icon and text. Logos sit on a white background.
 export const partners = [
-  { id: 'tripadvisor', name: 'Tripadvisor', note: 'Traveller reviews', href: '' },
-  { id: 'tra', name: 'TRA', note: 'Tourism Regulatory Authority', href: '', logo: { src: '/tra-logo.webp', width: 554, height: 123 } },
+  { id: 'tripadvisor', name: 'Tripadvisor', note: 'Traveller reviews', href: '', logo: { src: '/tripadvisor-logo.webp', width: 675, height: 144, alt: 'Tripadvisor' } },
+  { id: 'tra', name: 'TRA', note: 'Tourism Regulatory Authority', href: '', logo: { src: '/tra-logo.webp', width: 554, height: 123, alt: 'Tourism Regulatory Authority (TRA)' } },
   { id: 'safaribookings', name: 'SafariBookings', note: 'Safari marketplace', href: '' },
   { id: 'google', name: 'Google', note: 'Ratings & reviews', href: '' },
 ]
